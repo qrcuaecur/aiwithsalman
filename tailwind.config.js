@@ -1,46 +1,60 @@
 /** @type {import('tailwindcss').Config} */
-export default {
-  content: ['./index.html', './src/**/*.{js,ts,jsx,tsx}'],
+module.exports = {
+  content: [
+    './src/pages/**/*.{js,ts,jsx,tsx,mdx}',
+    './src/components/**/*.{js,ts,jsx,tsx,mdx}',
+    './src/app/**/*.{js,ts,jsx,tsx,mdx}',
+  ],
   theme: {
     extend: {
       colors: {
-        slate: {
-          50: '#f8fafc',
-          100: '#f1f5f9',
-          200: '#e2e8f0',
-          300: '#cbd5e1',
-          400: '#94a3b8',
-          500: '#64748b',
-          600: '#475569',
-          700: '#334155',
-          800: '#1e293b',
-          900: '#0f172a',
+        cinematic: {
+          bg: '#050609',
+          surface: '#0c0e15',
+          elevated: '#13161f',
+          border: 'rgba(255,255,255,0.08)',
+          orange: '#e87a3a',
+          'orange-soft': '#f4a261',
+          blue: '#4a7dff',
+          'blue-soft': '#6b9fff',
+          muted: '#8b93a7',
+          text: '#e8eaef',
         },
       },
       fontFamily: {
-        sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+        sans: ['var(--font-inter)', 'system-ui', 'sans-serif'],
+        display: ['var(--font-display)', 'Georgia', 'serif'],
+        mono: ['var(--font-mono)', 'ui-monospace', 'monospace'],
       },
-      fontSize: {
-        sm: ['0.875rem', { lineHeight: '1.25rem' }],
-        base: ['1rem', { lineHeight: '1.5rem' }],
-        lg: ['1.125rem', { lineHeight: '1.75rem' }],
-        xl: ['1.25rem', { lineHeight: '1.75rem' }],
-        '2xl': ['1.5rem', { lineHeight: '2rem' }],
-        '3xl': ['1.875rem', { lineHeight: '2.25rem' }],
-        '4xl': ['2.25rem', { lineHeight: '2.5rem' }],
-        '5xl': ['3rem', { lineHeight: '1.2' }],
-        '6xl': ['3.75rem', { lineHeight: '1.1' }],
-        '7xl': ['4.5rem', { lineHeight: '1.1' }],
+      zIndex: {
+        10: '10',
+        20: '20',
+        30: '30',
+        50: '50',
       },
-      spacing: {
-        '128': '32rem',
-        '144': '36rem',
+      backgroundImage: {
+        'hero-gradient':
+          'radial-gradient(ellipse 80% 60% at 70% 40%, rgba(232,122,58,0.18) 0%, transparent 60%), radial-gradient(ellipse 50% 50% at 10% 80%, rgba(74,125,255,0.12) 0%, transparent 50%)',
+        'grid-pattern':
+          'linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px)',
       },
-      boxShadow: {
-        sm: '0 1px 2px 0 rgb(0 0 0 / 0.05)',
-        md: '0 4px 6px -1px rgb(0 0 0 / 0.1)',
-        lg: '0 10px 15px -3px rgb(0 0 0 / 0.1)',
-        xl: '0 20px 25px -5px rgb(0 0 0 / 0.1)',
+      backgroundSize: {
+        grid: '48px 48px',
+      },
+      animation: {
+        float: 'float 8s ease-in-out infinite',
+        'light-sweep': 'lightSweep 6s ease-in-out infinite',
+      },
+      keyframes: {
+        float: {
+          '0%, 100%': { transform: 'translateY(0px)' },
+          '50%': { transform: 'translateY(-12px)' },
+        },
+        lightSweep: {
+          '0%, 100%': { transform: 'translateX(-120%) skewX(-12deg)', opacity: '0' },
+          '45%, 55%': { opacity: '0.35' },
+          '100%': { transform: 'translateX(220%) skewX(-12deg)', opacity: '0' },
+        },
       },
     },
   },

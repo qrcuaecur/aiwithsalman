@@ -7,8 +7,11 @@ pnpm-debug.log*
 lerna-debug.log*
 
 node_modules
+.next
+out
 dist
 dist-ssr
+ar/
 *.local
 
 .vscode/*
