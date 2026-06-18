@@ -28,7 +28,7 @@ export function ExpertiseSection() {
   const prefersReducedMotion = usePrefersReducedMotion();
 
   return (
-    <section id="expertise" className="section-surface py-24 sm:py-32">
+    <section id="expertise" className="section-surface py-16 sm:py-24 lg:py-32">
       <div className="section-container">
         <SectionHeading
           label="Expertise"
@@ -36,7 +36,7 @@ export function ExpertiseSection() {
           subtitle="Focus areas across AI, backend engineering, automation, and modern web development."
         />
 
-        <div className="grid gap-5 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3">
+        <div className="grid gap-4 sm:gap-5 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3">
           {expertiseCategories.map((category, i) => {
             const Icon = iconMap[category.icon as keyof typeof iconMap] ?? Brain;
             const accent = i % 2 === 0 ? 'orange' : 'blue';

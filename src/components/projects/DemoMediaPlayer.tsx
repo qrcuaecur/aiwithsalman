@@ -98,7 +98,7 @@ export function DemoMediaPlayer({
             type="button"
             onClick={togglePlay}
             aria-label={playing ? 'Pause demo' : 'Play demo'}
-            className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-cinematic-bg/80 px-3 py-1.5 font-mono text-[10px] uppercase tracking-[0.15em] text-white backdrop-blur-sm transition-colors duration-200 hover:border-cinematic-orange/40 cursor-pointer"
+            className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-cinematic-bg/80 px-3 py-2 sm:py-1.5 min-h-[40px] font-mono text-[10px] uppercase tracking-[0.15em] text-white backdrop-blur-sm transition-colors duration-200 hover:border-cinematic-orange/40 cursor-pointer"
           >
             {playing ? <Pause size={12} aria-hidden="true" /> : <Play size={12} aria-hidden="true" />}
             {playing ? 'Pause' : 'Play'}
@@ -110,7 +110,7 @@ export function DemoMediaPlayer({
             type="button"
             onClick={onExpand}
             aria-label="Expand demo fullscreen"
-            className="ml-auto inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-cinematic-bg/80 px-3 py-1.5 font-mono text-[10px] uppercase tracking-[0.15em] text-white backdrop-blur-sm transition-colors duration-200 hover:border-cinematic-orange/40 cursor-pointer"
+            className="ml-auto inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-cinematic-bg/80 px-3 py-2 sm:py-1.5 min-h-[40px] font-mono text-[10px] uppercase tracking-[0.15em] text-white backdrop-blur-sm transition-colors duration-200 hover:border-cinematic-orange/40 cursor-pointer"
           >
             <Maximize2 size={12} aria-hidden="true" />
             Expand

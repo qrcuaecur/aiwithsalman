@@ -181,8 +181,8 @@ export function PinnedRepoCard({ repo, index }: PinnedRepoCardProps) {
         transition={{ delay: index * 0.06, duration: 0.7 }}
         className={cn(repo.featured && 'lg:col-span-2')}
       >
-        <GlassCard hover className="flex h-full flex-col overflow-hidden">
-          <div className="border-b border-white/8 p-4 sm:p-5">
+        <GlassCard hover tilt className="flex h-full flex-col overflow-hidden">
+          <div className="border-b border-white/8 p-3 sm:p-4 lg:p-5">
             <DemoPanel
               demo={repo.demo}
               priority={index === 0}
@@ -190,9 +190,9 @@ export function PinnedRepoCard({ repo, index }: PinnedRepoCardProps) {
             />
           </div>
 
-          <div className="flex flex-1 flex-col p-5 sm:p-6">
+          <div className="flex flex-1 flex-col p-4 sm:p-5 lg:p-6">
             <div className="mb-3 flex items-start justify-between gap-3">
-              <h3 className="text-xl font-semibold leading-tight text-white">{repo.name}</h3>
+              <h3 className="text-lg sm:text-xl font-semibold leading-tight text-white">{repo.name}</h3>
               <span
                 className={cn(
                   'flex-shrink-0 rounded-full border px-2.5 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-wide',
@@ -217,9 +217,9 @@ export function PinnedRepoCard({ repo, index }: PinnedRepoCardProps) {
               ))}
             </ul>
 
-            <div className="mb-4 flex flex-wrap gap-1.5">
+            <div className="mb-4 mobile-scroll-row sm:flex sm:flex-wrap sm:gap-1.5">
               {repo.techStack.map((tech) => (
-                <span key={tech} className="chip-mono py-1">
+                <span key={tech} className="chip-mono py-1 whitespace-nowrap">
                   {tech}
                 </span>
               ))}
@@ -231,7 +231,7 @@ export function PinnedRepoCard({ repo, index }: PinnedRepoCardProps) {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label={`View ${repo.name} on GitHub`}
-                className="inline-flex items-center gap-1.5 font-mono text-xs text-cinematic-muted transition-colors duration-200 hover:text-white cursor-pointer"
+                className="inline-flex items-center gap-1.5 font-mono text-xs text-cinematic-muted transition-colors duration-200 hover:text-white cursor-pointer min-h-[44px] px-1"
               >
                 <Github size={14} aria-hidden="true" />
                 GitHub
@@ -242,7 +242,7 @@ export function PinnedRepoCard({ repo, index }: PinnedRepoCardProps) {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={`View ${repo.name} live demo`}
-                  className="inline-flex items-center gap-1.5 font-mono text-xs text-cinematic-muted transition-colors duration-200 hover:text-white cursor-pointer"
+                  className="inline-flex items-center gap-1.5 font-mono text-xs text-cinematic-muted transition-colors duration-200 hover:text-white cursor-pointer min-h-[44px] px-1"
                 >
                   <ExternalLink size={14} aria-hidden="true" />
                   Live

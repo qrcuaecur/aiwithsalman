@@ -20,14 +20,21 @@
     @apply bg-cinematic-bg text-cinematic-text font-sans;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+    overscroll-behavior-y: none;
   }
 
   *:focus-visible {
     @apply outline-none ring-2 ring-cinematic-orange ring-offset-2 ring-offset-cinematic-bg rounded-sm;
   }
 
+  /* Adjust scroll margin for nav height: 64px mobile, 80px desktop */
   section[id] {
-    scroll-margin-top: 88px;
+    scroll-margin-top: 72px;
+  }
+  @media (min-width: 640px) {
+    section[id] {
+      scroll-margin-top: 88px;
+    }
   }
 
   .skip-link {
@@ -103,6 +110,10 @@
 
   .chip-mono {
     @apply rounded-full border border-white/10 bg-white/[0.04] px-3 py-1.5 font-mono text-xs text-cinematic-muted backdrop-blur-sm transition-colors duration-200 hover:border-cinematic-orange/40 hover:text-cinematic-text cursor-default;
+    /* Ensure min touch target on mobile */
+    min-height: 36px;
+    display: inline-flex;
+    align-items: center;
   }
 
   .hero-animate {
@@ -130,11 +141,115 @@
     transform: scale(1.35);
     mask-image: radial-gradient(ellipse 70% 70% at 65% 45%, black 20%, transparent 70%);
   }
+
+  /* Horizontal scroll with snap for chips/tabs on mobile */
+  .mobile-scroll-row {
+    display: flex;
+    gap: 0.5rem;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    padding-bottom: 4px;
+  }
+  .mobile-scroll-row::-webkit-scrollbar {
+    display: none;
+  }
+  .mobile-scroll-row > * {
+    scroll-snap-align: start;
+    flex-shrink: 0;
+  }
+
+  /* Body scroll lock for mobile menu */
+  body.menu-open {
+    overflow: hidden;
+    position: fixed;
+    inset: 0;
+    width: 100%;
+  }
+
+  /* 3D card tilt perspective container */
+  .card-tilt-container {
+    perspective: 800px;
+  }
+
+  /* Project cover shimmer */
+  .cover-shimmer {
+    position: relative;
+    overflow: hidden;
+  }
+  .cover-shimmer::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      105deg,
+      transparent 30%,
+      rgba(255, 255, 255, 0.06) 45%,
+      rgba(255, 255, 255, 0.1) 50%,
+      rgba(255, 255, 255, 0.06) 55%,
+      transparent 70%
+    );
+    transform: translateX(-120%) skewX(-12deg);
+    transition: transform 0.8s ease;
+    pointer-events: none;
+  }
+  .cover-shimmer:hover::after {
+    transform: translateX(120%) skewX(-12deg);
+  }
+
+  /* Gradient border glow for cards */
+  .glow-border {
+    position: relative;
+  }
+  .glow-border::before {
+    content: '';
+    position: absolute;
+    inset: -1px;
+    border-radius: inherit;
+    padding: 1px;
+    background: linear-gradient(
+      135deg,
+      rgba(232, 122, 58, 0) 0%,
+      rgba(232, 122, 58, 0) 40%,
+      rgba(232, 122, 58, 0) 100%
+    );
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    opacity: 0;
+    transition: opacity 0.5s ease, background 0.5s ease;
+    pointer-events: none;
+    z-index: 1;
+  }
+  .glow-border:hover::before {
+    opacity: 1;
+    background: linear-gradient(
+      135deg,
+      rgba(232, 122, 58, 0.4) 0%,
+      rgba(74, 125, 255, 0.2) 50%,
+      rgba(232, 122, 58, 0.3) 100%
+    );
+  }
+
+  /* Safe area padding for notch phones */
+  .safe-bottom {
+    padding-bottom: max(1rem, env(safe-area-inset-bottom));
+  }
+  .safe-top {
+    padding-top: max(0px, env(safe-area-inset-top));
+  }
 }
 
 @layer utilities {
   .text-balance {
     text-wrap: balance;
+  }
+
+  /* Dynamic viewport height for mobile browsers */
+  .min-h-dvh {
+    min-height: 100vh;
+    min-height: 100dvh;
   }
 
   @media (prefers-reduced-motion: reduce) {

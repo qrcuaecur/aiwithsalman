@@ -108,7 +108,7 @@ export function HeroIntro() {
     <section
       ref={containerRef}
       id="hero"
-      className="relative flex min-h-screen items-center overflow-hidden bg-cinematic-bg"
+      className="relative flex min-h-dvh items-center overflow-hidden bg-cinematic-bg"
       aria-label="Hero introduction"
     >
       {/* Background gradients */}
@@ -125,7 +125,8 @@ export function HeroIntro() {
         aria-hidden="true"
       />
 
-      <div className="section-container relative z-10 grid min-h-screen items-center gap-8 py-24 lg:grid-cols-2 lg:gap-12">
+      <div className="section-container relative z-10 grid min-h-dvh items-center gap-8 py-20 sm:py-24 lg:grid-cols-2 lg:gap-12">
+        {/* On mobile: content first, portrait hidden or after */}
         <HeroContent />
         <PortraitStage />
       </div>

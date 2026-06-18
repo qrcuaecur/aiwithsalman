@@ -15,7 +15,7 @@ export function PortraitStage() {
   const prefersReducedMotion = usePrefersReducedMotion();
 
   return (
-    <div className="portrait-stage relative flex items-center justify-center w-full h-full min-h-[420px] sm:min-h-[520px]">
+    <div className="portrait-stage relative hidden md:flex items-center justify-center w-full h-full min-h-[300px] sm:min-h-[420px] lg:min-h-[520px] order-1 lg:order-2">
       {/* Ambient blurred portrait background */}
       <div
         className="ambient-portrait hero-animate-pending pointer-events-none absolute inset-0 flex items-center justify-center overflow-hidden"

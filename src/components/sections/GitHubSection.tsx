@@ -65,7 +65,8 @@ function ContributionHeatmap({ contributions }: { contributions: ContributionDay
 
   return (
     <div
-      className="flex gap-[3px] overflow-x-auto pb-2"
+      className="flex gap-[3px] overflow-x-auto pb-2 scrollbar-none"
+      style={{ scrollbarWidth: 'none' }}
       role="img"
       aria-label="GitHub contribution activity heatmap for the last year"
     >
@@ -159,7 +160,7 @@ export function GitHubSection() {
   }, []);
 
   return (
-    <section id="github" className="section-surface py-24 sm:py-32">
+    <section id="github" className="section-surface py-16 sm:py-24 lg:py-32">
       <div className="section-container">
         <SectionHeading
           label="Open Source"
@@ -175,7 +176,7 @@ export function GitHubSection() {
         >
           <GlassCard className="overflow-hidden">
             <div className="grid lg:grid-cols-2">
-              <div className="border-b border-white/8 p-8 lg:border-b-0 lg:border-r">
+              <div className="border-b border-white/8 p-5 sm:p-8 lg:border-b-0 lg:border-r overflow-hidden">
                 <div className="mb-4 flex items-center justify-between gap-3">
                   <p className="section-label text-[10px] text-cinematic-muted">
                     Contribution activity

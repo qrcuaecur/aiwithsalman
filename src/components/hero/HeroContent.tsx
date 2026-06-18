@@ -16,9 +16,9 @@ export function HeroContent({ onScrollToProjects, onScrollToContact }: HeroConte
   const prefersReducedMotion = usePrefersReducedMotion();
 
   return (
-    <div className="hero-content flex flex-col justify-center">
-      <div className="hero-tagline hero-animate-pending mb-6 flex items-center gap-2">
-        <span className="inline-flex items-center gap-2 rounded-full border border-cinematic-orange/25 bg-cinematic-orange/5 px-4 py-2 font-mono text-xs text-cinematic-orange">
+    <div className="hero-content flex flex-col justify-center text-center lg:text-left order-2 lg:order-1">
+      <div className="hero-tagline hero-animate-pending mb-4 sm:mb-6 flex items-center gap-2 justify-center lg:justify-start">
+        <span className="inline-flex items-center gap-2 rounded-full border border-cinematic-orange/25 bg-cinematic-orange/5 px-3 sm:px-4 py-1.5 sm:py-2 font-mono text-[10px] sm:text-xs text-cinematic-orange">
           <span className="text-cinematic-muted">$</span>
           <span>ai --build production</span>
           {!prefersReducedMotion && (
@@ -27,12 +27,12 @@ export function HeroContent({ onScrollToProjects, onScrollToContact }: HeroConte
         </span>
       </div>
 
-      <div className="hero-name mb-6 space-y-0">
+      <div className="hero-name mb-4 sm:mb-6 space-y-0">
         {([profile.name.first, profile.name.middle, profile.name.last] as const).map(
           (part, index) => (
             <h1
               key={part}
-              className={`hero-name-line hero-animate-pending font-display text-5xl font-medium leading-[0.95] tracking-tight sm:text-6xl md:text-7xl lg:text-8xl ${
+              className={`hero-name-line hero-animate-pending font-display text-4xl font-medium leading-[0.95] tracking-tight sm:text-5xl md:text-6xl lg:text-7xl xl:text-8xl ${
                 index === 0 ? 'text-gradient-orange' : 'text-white'
               }`}
             >
@@ -42,11 +42,11 @@ export function HeroContent({ onScrollToProjects, onScrollToContact }: HeroConte
         )}
       </div>
 
-      <p className="hero-subtitle hero-animate-pending mb-8 max-w-xl text-base leading-relaxed text-cinematic-muted sm:text-lg">
+      <p className="hero-subtitle hero-animate-pending mb-6 sm:mb-8 max-w-xl text-sm sm:text-base leading-relaxed text-cinematic-muted sm:text-lg mx-auto lg:mx-0 px-1 sm:px-0">
         {profile.subtitle}
       </p>
 
-      <div className="hero-ctas hero-animate-pending mb-8 flex flex-wrap gap-3">
+      <div className="hero-ctas hero-animate-pending mb-6 sm:mb-8 flex flex-col sm:flex-row flex-wrap gap-3 sm:justify-center lg:justify-start px-1 sm:px-0">
         <MagneticButton
           variant="primary"
           onClick={onScrollToProjects ?? (() => scrollTo('#projects'))}
@@ -74,9 +74,10 @@ export function HeroContent({ onScrollToProjects, onScrollToContact }: HeroConte
         </MagneticButton>
       </div>
 
-      <div className="hero-chips hero-animate-pending flex flex-wrap gap-2">
+      {/* Scrollable chips on mobile, wrapping on desktop */}
+      <div className="hero-chips hero-animate-pending mobile-scroll-row sm:flex sm:flex-wrap sm:gap-2 sm:justify-center lg:justify-start">
         {profile.credibilityChips.map((chip) => (
-          <span key={chip} className="chip-mono">
+          <span key={chip} className="chip-mono whitespace-nowrap">
             {chip}
           </span>
         ))}

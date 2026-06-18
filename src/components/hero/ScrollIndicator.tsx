@@ -18,7 +18,7 @@ export function ScrollIndicator({ targetId = '#about' }: ScrollIndicatorProps) {
       type="button"
       onClick={() => scrollTo(targetId)}
       aria-label="Scroll to about section"
-      className="scroll-indicator hero-animate-pending absolute bottom-4 left-1/2 z-10 hidden -translate-x-1/2 flex-col items-center gap-2 text-cinematic-muted transition-colors duration-200 hover:text-cinematic-text cursor-pointer min-[900px]:flex max-[700px]:hidden"
+      className="scroll-indicator hero-animate-pending absolute bottom-4 left-1/2 z-10 -translate-x-1/2 flex flex-col items-center gap-2 text-cinematic-muted transition-colors duration-200 hover:text-cinematic-text cursor-pointer safe-bottom"
       animate={prefersReducedMotion ? {} : { y: [0, 6, 0] }}
       transition={{ duration: 2.5, repeat: Infinity, ease: 'easeInOut' }}
     >

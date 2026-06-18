@@ -50,7 +50,7 @@ export function PortraitFrame({ className = '' }: PortraitFrameProps) {
         )}
 
         {/* Portrait image */}
-        <div className="relative aspect-[3/4] w-full max-w-[380px] sm:max-w-[420px]">
+        <div className="relative aspect-[3/4] w-full max-w-[280px] sm:max-w-[340px] lg:max-w-[380px] xl:max-w-[420px]">
           <Image
             src={profile.portrait}
             alt={`${profile.name.full} — professional portrait`}

@@ -14,7 +14,7 @@ export function ContactSection() {
   const scrollTo = useLenisScroll();
 
   return (
-    <section id="contact" className="relative overflow-hidden py-24 sm:py-32">
+    <section id="contact" className="relative overflow-hidden py-16 sm:py-24 lg:py-32">
       <div
         className="pointer-events-none absolute inset-0 bg-gradient-to-t from-cinematic-orange/8 via-transparent to-transparent"
         aria-hidden="true"
@@ -34,8 +34,9 @@ export function ContactSection() {
           viewport={{ once: true }}
           transition={{ delay: 0.15, duration: 0.7 }}
         >
-          <GlassCard className="mx-auto max-w-2xl p-8 sm:p-10">
-            <div className="mb-6 flex flex-col justify-center gap-3 sm:flex-row">
+          <GlassCard className="mx-auto max-w-2xl p-6 sm:p-8 lg:p-10">
+            {/* Buttons: stacked on mobile, row on desktop */}
+            <div className="mb-6 flex flex-col gap-3 sm:flex-row sm:justify-center">
               <MagneticButton
                 variant="primary"
                 href={`mailto:${profile.email}`}
@@ -65,8 +66,8 @@ export function ContactSection() {
               </MagneticButton>
             </div>
 
-            <div className="border-t border-white/8 pt-6 text-center">
-              <p className="font-mono text-sm text-cinematic-orange">{profile.email}</p>
+            <div className="border-t border-white/8 pt-5 sm:pt-6 text-center">
+              <p className="font-mono text-sm text-cinematic-orange break-all sm:break-normal">{profile.email}</p>
               <p className="mt-2 font-mono text-xs text-cinematic-muted">
                 I typically respond within 24 hours.
               </p>
@@ -74,7 +75,7 @@ export function ContactSection() {
           </GlassCard>
         </motion.div>
 
-        <footer className="mt-16 text-center">
+        <footer className="mt-12 sm:mt-16 text-center safe-bottom">
           <nav aria-label="Footer navigation" className="mb-4 flex flex-wrap justify-center gap-x-4 gap-y-2">
             {[
               { href: '#automation-lab', label: 'Automation Lab' },
@@ -84,7 +85,7 @@ export function ContactSection() {
                 key={link.href}
                 type="button"
                 onClick={() => scrollTo(link.href)}
-                className="font-mono text-xs uppercase tracking-[0.12em] text-cinematic-muted transition-colors duration-200 hover:text-white cursor-pointer"
+                className="font-mono text-xs uppercase tracking-[0.12em] text-cinematic-muted transition-colors duration-200 hover:text-white cursor-pointer min-h-[44px] flex items-center"
               >
                 {link.label}
               </button>

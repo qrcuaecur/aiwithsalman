@@ -12,14 +12,14 @@ export function AboutSection() {
   const prefersReducedMotion = usePrefersReducedMotion();
 
   return (
-    <section id="about" className="section-container py-24 sm:py-32">
+    <section id="about" className="section-container py-16 sm:py-24 lg:py-32">
       <SectionHeading
         label="About"
         title={profile.about.headline}
         subtitle="AI automation engineer, backend developer, and researcher building production-ready intelligent systems."
       />
 
-      <div className="mb-10 grid gap-4 sm:grid-cols-3">
+      <div className="mb-8 sm:mb-10 grid gap-3 sm:gap-4 grid-cols-1 sm:grid-cols-3">
         {profile.stats.map((stat, i) => (
           <motion.div
             key={stat.label}
@@ -38,7 +38,7 @@ export function AboutSection() {
         ))}
       </div>
 
-      <div className="grid gap-12 lg:grid-cols-[1fr_280px] lg:gap-16 items-start">
+      <div className="grid gap-8 sm:gap-12 lg:grid-cols-[1fr_280px] lg:gap-16 items-start">
         <div className="space-y-6">
           {profile.about.paragraphs.map((paragraph, i) => (
             <RevealText
@@ -49,7 +49,7 @@ export function AboutSection() {
             />
           ))}
 
-          <div className="grid gap-4 pt-4 sm:grid-cols-2">
+          <div className="grid gap-3 sm:gap-4 pt-4 sm:grid-cols-2">
             {profile.about.highlights.map((item, i) => (
               <motion.div
                 key={item.title}

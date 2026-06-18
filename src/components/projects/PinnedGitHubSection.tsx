@@ -6,7 +6,7 @@ import { PinnedRepoCard } from './PinnedRepoCard';
 
 export function PinnedGitHubSection() {
   return (
-    <section id="pinned-github" className="section-surface py-24 sm:py-32">
+    <section id="pinned-github" className="section-surface py-16 sm:py-24 lg:py-32">
       <div className="section-container">
         <SectionHeading
           label="Pinned on GitHub"
@@ -14,7 +14,7 @@ export function PinnedGitHubSection() {
           subtitle="Interactive walkthroughs synced from README assets — play GIFs, browse screenshots, and explore the repos recruiters pin first."
         />
 
-        <div className="grid gap-6 lg:grid-cols-2 lg:gap-8">
+        <div className="grid gap-5 sm:gap-6 lg:grid-cols-2 lg:gap-8">
           {pinnedRepos.map((repo, index) => (
             <PinnedRepoCard key={repo.id} repo={repo} index={index} />
           ))}

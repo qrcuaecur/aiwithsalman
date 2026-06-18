@@ -10,7 +10,7 @@ export function AutomationLabSection() {
   const prefersReducedMotion = usePrefersReducedMotion();
 
   return (
-    <section id="automation-lab" className="relative overflow-hidden py-24 sm:py-32">
+    <section id="automation-lab" className="relative overflow-hidden py-16 sm:py-24 lg:py-32">
       <div
         className="pointer-events-none absolute inset-0 bg-gradient-to-b from-cinematic-orange/5 via-transparent to-cinematic-blue/5"
         aria-hidden="true"

@@ -9,7 +9,7 @@ export function TechStackSection() {
   const prefersReducedMotion = usePrefersReducedMotion();
 
   return (
-    <section id="tech-stack" className="section-surface py-24 sm:py-32">
+    <section id="tech-stack" className="section-surface py-16 sm:py-24 lg:py-32">
       <div className="section-container">
         <SectionHeading
           label="Technical Stack"
