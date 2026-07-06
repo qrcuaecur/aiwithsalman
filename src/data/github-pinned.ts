@@ -158,7 +158,7 @@ export const pinnedRepos: PinnedRepo[] = [
     id: 'urban-realestate-saudi',
     name: 'UrbanSaudi Real Estate',
     githubUrl: 'https://github.com/salmanjoyiaa/TheUrbanRealEstateSaudi',
-    liveUrl: 'https://urbanmobile.vercel.app',
+    liveUrl: 'https://www.theurbanrealestate.com/',
     description:
       'Saudi real estate marketplace with property listings, agent dashboards, WhatsApp leads, visit scheduling, and Supabase-powered admin workflows.',
     techStack: ['Next.js', 'Supabase', 'Twilio', 'Redis', 'TypeScript'],

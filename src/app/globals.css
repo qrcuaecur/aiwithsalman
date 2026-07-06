@@ -232,6 +232,35 @@
     );
   }
 
+  /* Spotlight cursor effect (Vengeance-inspired) */
+  .spotlight-card {
+    --mouse-x: 50%;
+    --mouse-y: 50%;
+    position: relative;
+    border-radius: 1rem;
+  }
+  .spotlight-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    opacity: 0;
+    transition: opacity 0.4s ease;
+    background: radial-gradient(
+      600px circle at var(--mouse-x) var(--mouse-y),
+      rgba(232, 122, 58, 0.08),
+      rgba(74, 125, 255, 0.04) 40%,
+      transparent 70%
+    );
+    pointer-events: none;
+    z-index: 2;
+  }
+  @media (hover: hover) {
+    .spotlight-card:hover::before {
+      opacity: 1;
+    }
+  }
+
   /* Safe area padding for notch phones */
   .safe-bottom {
     padding-bottom: max(1rem, env(safe-area-inset-bottom));

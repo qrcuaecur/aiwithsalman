@@ -10,7 +10,8 @@ import { motion, AnimatePresence } from 'motion/react';
 
 export type LightboxItem =
   | { kind: 'image'; src: string; alt: string; caption?: string }
-  | { kind: 'animated'; src: string; alt: string; poster?: string; mediaType?: 'gif' | 'webp' };
+  | { kind: 'animated'; src: string; alt: string; poster?: string; mediaType?: 'gif' | 'webp' }
+  | { kind: 'video'; src: string; alt: string; poster?: string };
 
 interface MediaLightboxProps {
   items: LightboxItem[];
@@ -158,7 +159,7 @@ export function MediaLightbox({ items, initialIndex = 0, open, onClose }: MediaL
           <div
             className={cn(
               'relative w-full max-w-5xl',
-              current.kind === 'animated' ? '' : 'aspect-video',
+              current.kind === 'animated' || current.kind === 'video' ? '' : 'aspect-video',
             )}
             onClick={(e) => e.stopPropagation()}
           >
@@ -170,6 +171,20 @@ export function MediaLightbox({ items, initialIndex = 0, open, onClose }: MediaL
                 mediaType={current.mediaType ?? 'gif'}
                 priority
               />
+            ) : current.kind === 'video' ? (
+              <div className="relative aspect-video w-full overflow-hidden rounded-xl border border-white/10 bg-cinematic-elevated">
+                <video
+                  src={current.src}
+                  poster={current.poster}
+                  controls
+                  autoPlay
+                  loop
+                  muted
+                  playsInline
+                  className="h-full w-full object-cover object-top"
+                  aria-label={current.alt}
+                />
+              </div>
             ) : (
               <div className="relative aspect-video w-full overflow-hidden rounded-xl border border-white/10">
                 <Image

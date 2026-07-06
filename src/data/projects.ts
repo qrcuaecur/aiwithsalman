@@ -6,6 +6,18 @@ export type ProjectCategory =
   | 'Full-Stack'
   | 'Data Science';
 
+export interface ProjectPreviewClip {
+  label: string;
+  src: string;
+  alt: string;
+}
+
+export interface ProjectPreview {
+  video?: string;
+  poster: string;
+  clips?: ProjectPreviewClip[];
+}
+
 export interface Project {
   id: string;
   title: string;
@@ -16,133 +28,169 @@ export interface Project {
   features: string[];
   impact: string;
   githubUrl?: string;
-  liveUrl?: string;
+  liveUrl: string;
+  preview: ProjectPreview;
   status: ProjectStatus;
   category: ProjectCategory;
-  image?: string;
-  imageAlt?: string;
+  featured?: boolean;
 }
+
+const demo = (slug: string) => ({
+  video: `/project-demos/${slug}/demo.webm`,
+  poster: `/project-demos/${slug}/poster.png`,
+  clips: [
+    {
+      label: 'Hero',
+      src: `/project-demos/${slug}/clip-1.png`,
+      alt: `${slug} hero view`,
+    },
+    {
+      label: 'Features',
+      src: `/project-demos/${slug}/clip-2.png`,
+      alt: `${slug} features view`,
+    },
+    {
+      label: 'Detail',
+      src: `/project-demos/${slug}/clip-3.png`,
+      alt: `${slug} detail view`,
+    },
+  ],
+});
 
 export const projects: Project[] = [
   {
-    id: 'ai-automation-workflows',
-    title: 'AI-Powered Automation Workflows',
+    id: 'urban-saudi',
+    title: 'UrbanSaudi Real Estate',
     shortDescription:
-      'End-to-end automation workflows using n8n and Make.com for enterprise clients, integrating multiple APIs and services.',
+      'Production Saudi rental marketplace — verified listings, WhatsApp booking, agent dashboards, and bilingual EN/AR experience.',
     problem:
-      'Manual data entry and disconnected systems created hours of repetitive work and inconsistent data across teams.',
+      'Renters and agents relied on fragmented channels with no unified booking flow, trust signals, or role-based tooling.',
     solution:
-      'Built end-to-end automation workflows using n8n and Make.com, integrating multiple APIs, webhooks, and services into unified pipelines.',
-    techStack: ['n8n', 'Make.com', 'APIs', 'Webhooks'],
+      'Built a full-stack marketplace on Next.js and Supabase with property catalog, maintenance requests, visit scheduling, and multi-role admin surfaces.',
+    techStack: ['Next.js', 'Supabase', 'Tailwind', 'TypeScript', 'Redis'],
     features: [
-      'Multi-service API orchestration',
-      'Webhook-driven event processing',
-      'Automated data transformation',
-      'Error handling and retry logic',
+      'Verified rental listings with SAR pricing and amenity tags',
+      'WhatsApp lead capture and visit scheduling',
+      'Agent, seller, and maintenance role dashboards',
+      'Bilingual EN/AR with production custom domain',
     ],
-    impact: 'Reduced manual data entry by 95% and saved 15+ hours per week',
-    status: 'Client Work',
+    impact: 'Live production platform at theurbanrealestate.com with real Supabase-backed inventory',
+    liveUrl: 'https://www.theurbanrealestate.com/',
+    githubUrl: 'https://github.com/salmanjoyiaa/TheUrbanRealEstateSaudi',
+    preview: demo('urban-saudi'),
+    status: 'Production',
+    category: 'Full-Stack',
+    featured: true,
+  },
+  {
+    id: 'dream-state-ai',
+    title: 'Dream State AI',
+    shortDescription:
+      'AI solutions agency site — automation, agents, dashboards, and RAG chatbots with a polished dark/gold marketing experience.',
+    problem:
+      'Businesses needed a credible front door to explore AI automation services without opaque pricing or unclear capability scope.',
+    solution:
+      'Designed and shipped a high-conversion landing experience with service grid, animated hero, theme toggle, and signup funnel on Next.js.',
+    techStack: ['Next.js', 'Tailwind', 'TypeScript', 'Lucide'],
+    features: [
+      'Animated AI hero with glassmorphism accents',
+      '8-service capability grid (automation, agents, RAG, dashboards)',
+      'Light/dark theme toggle with smooth transitions',
+      'Lead capture and project showcase routes',
+    ],
+    impact: 'Professional AI agency presence driving inbound leads for automation engagements',
+    liveUrl: 'https://dshelpline.vercel.app/',
+    preview: demo('dream-state-ai'),
+    status: 'Production',
+    category: 'AI/ML',
+    featured: true,
+  },
+  {
+    id: 'phoenix-os',
+    title: 'Phoenix OS',
+    shortDescription:
+      'Clinic operating system for veterinary practices — unified scheduling, patient flow, inventory, and revenue KPIs.',
+    problem:
+      'Vet clinics juggled disconnected tools for scheduling, records, and inventory with no single operational view.',
+    solution:
+      'Built a vertical SaaS landing and workspace demo showing role-based dashboards, 7-step patient workflow, and clinic-type positioning.',
+    techStack: ['Next.js', 'Tailwind', 'TypeScript', 'Geist'],
+    features: [
+      'Long-scroll SaaS landing with dashboard previews',
+      'Doctor vs reception role-based UI mockups',
+      '7-step workflow strip (arrival → invoice)',
+      'Early-access request funnel',
+    ],
+    impact: 'Clear vertical positioning for vet clinic OS with demo-ready product surfaces',
+    liveUrl: 'https://vetflow-psi.vercel.app/',
+    preview: demo('phoenix-os'),
+    status: 'Prototype',
+    category: 'Full-Stack',
+  },
+  {
+    id: 'vibe-guard',
+    title: 'Vibe Guard Security Ops',
+    shortDescription:
+      'UK security operations platform — SIA compliance, shift calendar, officer management, and live ops dashboard.',
+    problem:
+      'Security operators managed guards across spreadsheets with no real-time compliance visibility or shift coordination.',
+    solution:
+      'Shipped a shadcn/Radix SaaS prototype with embedded ops dashboard, product tour tabs, and UK-specific compliance cards.',
+    techStack: ['Next.js', 'Tailwind', 'shadcn/ui', 'Radix', 'Framer Motion'],
+    features: [
+      'Live ops dashboard mockup (officers, SIA expiry, site coverage)',
+      'Interactive product tour (Branch Control, Shift Calendar, Pipeline)',
+      'SIA compliance and GDPR trust signals',
+      'Book-demo conversion funnel',
+    ],
+    impact: 'Investor-ready security ops prototype replacing spreadsheet workflows',
+    liveUrl: 'https://securityorganiztionsprototype.vercel.app/',
+    preview: demo('vibe-guard'),
+    status: 'Prototype',
     category: 'Automation',
   },
   {
-    id: 'fastapi-ai-backend',
-    title: 'FastAPI-Based AI Backend',
+    id: 'sheriff-security',
+    title: 'Sheriff Security',
     shortDescription:
-      'High-performance FastAPI backend for AI inference, supporting real-time model predictions and webhook integrations.',
+      'Enterprise security services site for Pakistan with AI consultant "Aisha" — voice and text chat for quotes and booking.',
     problem:
-      'Existing systems needed low-latency AI inference with reliable webhook integrations and production-grade uptime.',
+      'Security clients needed 24/7 quote access and instant service discovery outside business hours.',
     solution:
-      'Developed a high-performance FastAPI backend for AI inference with async endpoints, PostgreSQL persistence, and Docker deployment.',
-    techStack: ['FastAPI', 'Python', 'PostgreSQL', 'Docker'],
+      'Built a bold red/gold brand site with persistent AI concierge — mic-driven voice chat and floating text assistant for lead capture.',
+    techStack: ['Next.js', 'Tailwind', 'AI Voice', 'Lucide', 'TypeScript'],
     features: [
-      'Async request handling',
-      'Real-time model inference',
-      'Webhook integrations',
-      'Containerized deployment',
+      'Animated hero with Elite Security shield badge',
+      'AI consultant "Aisha" voice + text chat UI',
+      'Enterprise client logo strip (KFC, Khaadi, etc.)',
+      'Get-a-quote and call-now conversion paths',
     ],
-    impact: '< 100ms response times for AI inference with 99.9% uptime',
-    status: 'Production',
-    category: 'Backend',
-  },
-  {
-    id: 'ai-passport-photo-saas',
-    title: 'AI Passport Photo SaaS',
-    shortDescription:
-      'SaaS platform using computer vision and AI to automatically generate professional passport photos from uploaded images.',
-    problem:
-      'Manual passport photo processing was slow, inconsistent, and required specialized knowledge of compliance requirements.',
-    solution:
-      'Built a SaaS platform that uses computer vision and AI to automatically generate compliant passport photos from uploaded images.',
-    techStack: ['FastAPI', 'Computer Vision', 'LLM', 'React'],
-    features: [
-      'Automated image processing',
-      'Compliance-aware cropping',
-      'AI-powered quality checks',
-      'Web-based upload interface',
-    ],
-    impact: 'Automated photo processing from 30 mins to 30 seconds per image',
+    impact: 'Standout AI-powered security brand with 24/7 automated lead qualification',
+    liveUrl: 'https://sheriffsecuritywithai.vercel.app/',
+    preview: demo('sheriff-security'),
     status: 'Production',
     category: 'AI/ML',
   },
   {
-    id: 'ai-analytics-chatbot',
-    title: 'AI Analytics Chatbot',
+    id: 'iskan-homes',
+    title: 'ISKAN Homes',
     shortDescription:
-      'LLM-powered chatbot that answers business analytics questions in natural language, querying data warehouses in real-time.',
+      'Precision-built small living and RTM residences — editorial architecture site with inventory, quote flow, and concierge chat.',
     problem:
-      'Teams spent time running ad-hoc analytics queries and digging through dashboards instead of getting instant insights.',
+      'Manufactured-home buyers lacked a premium digital experience showing factory quality, timelines, and available inventory.',
     solution:
-      'Created an LLM-powered chatbot that understands natural language questions and delivers insights by querying data warehouses in real-time.',
-    techStack: ['OpenAI', 'LLM Fine-tuning', 'FastAPI', 'Python'],
+      'Crafted an ivory/charcoal editorial site with full-bleed hero photography, collection splits, featured inventory cards, and quote funnel.',
+    techStack: ['Next.js', 'Tailwind', 'Manrope', 'Cormorant Garamond', 'Radix'],
     features: [
-      'Natural language query interface',
-      'Real-time data warehouse access',
-      'Context-aware responses',
-      'FastAPI backend integration',
+      'Editorial architectural hero with serif headline',
+      'Small Living / RTM collection split with pricing context',
+      'Featured inventory cards (Avalon, Avondale, Denver)',
+      'Concierge chat FAB and book-a-visit flow',
     ],
-    impact: 'Enabled non-technical stakeholders to access data independently',
+    impact: 'Premium manufactured-housing brand positioning with commerce-ready lead capture',
+    liveUrl: 'https://iskanhome.vercel.app/',
+    preview: demo('iskan-homes'),
     status: 'Production',
-    category: 'Data Science',
-  },
-  {
-    id: 'monitoring-alerting',
-    title: 'Monitoring & Alerting System',
-    shortDescription:
-      'Real-time monitoring system that tracks system health, detects anomalies, and sends intelligent alerts via multiple channels.',
-    problem:
-      'Critical system issues were detected too late, leading to downtime and delayed incident response.',
-    solution:
-      'Built a real-time monitoring system with anomaly detection and intelligent multi-channel alerting via Slack and webhooks.',
-    techStack: ['Python', 'WebSockets', 'n8n', 'Slack Integration'],
-    features: [
-      'Real-time health monitoring',
-      'Anomaly detection',
-      'Multi-channel alerting',
-      'WebSocket live updates',
-    ],
-    impact: '24/7 automated monitoring with 10s response time for critical issues',
-    status: 'Production',
-    category: 'Automation',
-  },
-  {
-    id: 'ai-voice-calling-agent',
-    title: 'AI Voice Calling Agent',
-    shortDescription:
-      'AI-powered phone assistant using Twilio and n8n that answers calls, understands voice instructions, and performs tasks.',
-    problem:
-      'Manual phone-based task handling was time-consuming and unavailable outside business hours.',
-    solution:
-      'Developed an AI-powered phone assistant using Twilio and n8n that answers calls, understands voice instructions, and performs tasks like sending emails and managing calendar events.',
-    techStack: ['Twilio', 'n8n', 'OpenAI', 'Voice AI', 'Webhooks'],
-    features: [
-      'Voice-to-action processing',
-      'Natural language understanding',
-      'Email and calendar integration',
-      '24/7 availability',
-    ],
-    impact:
-      'Hands-free task automation with 24/7 availability and natural language understanding',
-    status: 'Prototype',
-    category: 'Automation',
+    category: 'Full-Stack',
   },
 ];

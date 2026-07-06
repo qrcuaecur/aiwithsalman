@@ -6,6 +6,7 @@ import { motion } from 'motion/react';
 import { ExternalLink, Github } from 'lucide-react';
 import type { DemoMedia, PinnedRepo } from '@/data/github-pinned';
 import { GlassCard } from '@/components/ui/GlassCard';
+import { SpotlightCard } from './SpotlightCard';
 import { DemoMediaPlayer } from './DemoMediaPlayer';
 import { ScreenshotTabs } from './ScreenshotTabs';
 import { MediaLightbox, type LightboxItem } from './MediaLightbox';
@@ -181,7 +182,8 @@ export function PinnedRepoCard({ repo, index }: PinnedRepoCardProps) {
         transition={{ delay: index * 0.06, duration: 0.7 }}
         className={cn(repo.featured && 'lg:col-span-2')}
       >
-        <GlassCard hover tilt className="flex h-full flex-col overflow-hidden">
+        <SpotlightCard>
+          <GlassCard hover tilt className="flex h-full flex-col overflow-hidden">
           <div className="border-b border-white/8 p-3 sm:p-4 lg:p-5">
             <DemoPanel
               demo={repo.demo}
@@ -251,6 +253,7 @@ export function PinnedRepoCard({ repo, index }: PinnedRepoCardProps) {
             </div>
           </div>
         </GlassCard>
+        </SpotlightCard>
       </motion.article>
 
       <MediaLightbox
