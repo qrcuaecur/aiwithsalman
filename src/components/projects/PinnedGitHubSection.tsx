@@ -6,8 +6,7 @@ import { PinnedRepoCard } from './PinnedRepoCard';
 
 export function PinnedGitHubSection() {
   return (
-    <section id="pinned-github" className="section-surface py-16 sm:py-24 lg:py-32">
-      <div className="section-container">
+    <section id="pinned-github" className="section-container py-16 sm:py-24 lg:py-32">
         <SectionHeading
           label="Pinned on GitHub"
           title="Open-source demos"
@@ -19,7 +18,6 @@ export function PinnedGitHubSection() {
             <PinnedRepoCard key={repo.id} repo={repo} index={index} />
           ))}
         </div>
-      </div>
     </section>
   );
 }

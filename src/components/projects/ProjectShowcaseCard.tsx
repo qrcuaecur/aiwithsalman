@@ -57,14 +57,8 @@ export function ProjectShowcaseCard({ project, index }: ProjectShowcaseCardProps
   const prefersReducedMotion = usePrefersReducedMotion();
   const [expanded, setExpanded] = useState(false);
   const [lightboxOpen, setLightboxOpen] = useState(false);
-  const [lightboxIndex, setLightboxIndex] = useState(0);
 
   const lightboxItems = useMemo(() => buildLightboxItems(project), [project]);
-
-  const openLightbox = (itemIndex: number) => {
-    setLightboxIndex(itemIndex);
-    setLightboxOpen(true);
-  };
 
   return (
     <>
@@ -74,39 +68,31 @@ export function ProjectShowcaseCard({ project, index }: ProjectShowcaseCardProps
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, margin: '-40px' }}
         transition={{ delay: index * 0.06, duration: 0.7 }}
-        className={cn(project.featured && 'lg:col-span-2')}
       >
         <SpotlightCard>
           <GlassCard hover tilt className="flex h-full flex-col overflow-hidden">
-            <div className="border-b border-white/8 p-4 sm:p-5">
-              <div className="mb-3 flex items-center justify-between gap-3">
-                <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-cinematic-orange/80">
-                  {project.category}
-                </span>
-                <a
-                  href={project.liveUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 rounded-full border border-cinematic-orange/30 bg-cinematic-orange/10 px-3 py-1.5 font-mono text-[10px] uppercase tracking-[0.15em] text-cinematic-orange transition-colors duration-200 hover:border-cinematic-orange/50 hover:bg-cinematic-orange/15 cursor-pointer min-h-[36px]"
-                >
-                  <ExternalLink size={12} aria-hidden="true" />
-                  View live site
-                </a>
-              </div>
-
+            {/* Media first */}
+            <div className="p-3 sm:p-4">
               <ProjectDemoViewport
                 preview={project.preview}
                 title={project.title}
+                liveUrl={project.liveUrl}
                 priority={index === 0}
-                onExpand={openLightbox}
+                onExpand={() => setLightboxOpen(true)}
               />
             </div>
 
-            <div className="flex flex-1 flex-col p-5 sm:p-6 lg:p-7">
-              <div className="mb-3 flex items-start justify-between gap-3">
-                <h3 className="text-lg sm:text-xl font-semibold leading-tight text-white">
-                  {project.title}
-                </h3>
+            {/* Meta below */}
+            <div className="flex flex-1 flex-col border-t border-white/8 p-5 sm:p-6">
+              <div className="mb-2 flex items-start justify-between gap-3">
+                <div className="min-w-0">
+                  <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-cinematic-orange/70">
+                    {project.category}
+                  </span>
+                  <h3 className="mt-1 text-lg sm:text-xl font-semibold leading-tight text-white">
+                    {project.title}
+                  </h3>
+                </div>
                 <span
                   className={cn(
                     'flex-shrink-0 rounded-full border px-2.5 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-wide',
@@ -121,14 +107,6 @@ export function ProjectShowcaseCard({ project, index }: ProjectShowcaseCardProps
                 {project.shortDescription}
               </p>
 
-              <p className="mb-4 text-sm leading-relaxed text-cinematic-text/85">
-                <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-cinematic-orange">
-                  Problem
-                </span>
-                <span className="mx-2 text-cinematic-muted">→</span>
-                {project.problem}
-              </p>
-
               <div className="mb-4 mobile-scroll-row sm:flex sm:flex-wrap sm:gap-1.5">
                 {project.techStack.map((tech) => (
                   <span key={tech} className="chip-mono py-1 whitespace-nowrap">
@@ -137,22 +115,32 @@ export function ProjectShowcaseCard({ project, index }: ProjectShowcaseCardProps
                 ))}
               </div>
 
-              <div className="mt-auto flex flex-wrap items-center justify-between gap-3 border-t border-white/8 pt-4">
-                <button
-                  type="button"
-                  onClick={() => setExpanded((open) => !open)}
-                  aria-expanded={expanded}
-                  className="inline-flex items-center gap-1.5 font-mono text-xs uppercase tracking-[0.15em] text-cinematic-muted transition-colors duration-200 hover:text-white cursor-pointer min-h-[44px] px-1"
+              <div className="mt-auto flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+                <a
+                  href={project.liveUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center justify-center gap-2 rounded-full border border-cinematic-orange/40 bg-cinematic-orange/15 px-5 py-2.5 font-mono text-xs uppercase tracking-[0.12em] text-white transition-all duration-200 hover:border-cinematic-orange/60 hover:bg-cinematic-orange/25 hover:shadow-[0_0_20px_rgba(232,122,58,0.15)] cursor-pointer min-h-[44px]"
                 >
-                  {expanded ? 'Less detail' : 'More detail'}
-                  <ChevronDown
-                    size={14}
-                    className={cn('transition-transform duration-300', expanded && 'rotate-180')}
-                    aria-hidden="true"
-                  />
-                </button>
+                  <ExternalLink size={14} aria-hidden="true" />
+                  View live site
+                </a>
 
-                <div className="flex gap-3">
+                <div className="flex items-center gap-3">
+                  <button
+                    type="button"
+                    onClick={() => setExpanded((open) => !open)}
+                    aria-expanded={expanded}
+                    className="inline-flex items-center gap-1.5 font-mono text-xs uppercase tracking-[0.15em] text-cinematic-muted transition-colors duration-200 hover:text-white cursor-pointer min-h-[44px] px-1"
+                  >
+                    {expanded ? 'Less' : 'More detail'}
+                    <ChevronDown
+                      size={14}
+                      className={cn('transition-transform duration-300', expanded && 'rotate-180')}
+                      aria-hidden="true"
+                    />
+                  </button>
+
                   {project.githubUrl && (
                     <a
                       href={project.githubUrl}
@@ -165,16 +153,6 @@ export function ProjectShowcaseCard({ project, index }: ProjectShowcaseCardProps
                       GitHub
                     </a>
                   )}
-                  <a
-                    href={project.liveUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label={`View ${project.title} live demo`}
-                    className="inline-flex items-center gap-1.5 font-mono text-xs text-cinematic-muted transition-colors duration-200 hover:text-white cursor-pointer min-h-[44px] px-1"
-                  >
-                    <ExternalLink size={14} aria-hidden="true" />
-                    Live
-                  </a>
                 </div>
               </div>
 
@@ -188,6 +166,14 @@ export function ProjectShowcaseCard({ project, index }: ProjectShowcaseCardProps
                     className="overflow-hidden"
                   >
                     <div className="mt-4 space-y-4 border-t border-white/8 pt-4">
+                      <p className="text-sm leading-relaxed text-cinematic-text/85">
+                        <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-cinematic-orange">
+                          Problem
+                        </span>
+                        <span className="mx-2 text-cinematic-muted">→</span>
+                        {project.problem}
+                      </p>
+
                       <div>
                         <p className="section-label mb-1.5 text-[10px] text-cinematic-muted">
                           Solution
@@ -236,7 +222,7 @@ export function ProjectShowcaseCard({ project, index }: ProjectShowcaseCardProps
 
       <MediaLightbox
         items={lightboxItems}
-        initialIndex={lightboxIndex}
+        initialIndex={0}
         open={lightboxOpen}
         onClose={() => setLightboxOpen(false)}
       />

@@ -98,6 +98,46 @@ async function writeIfChanged(destPath, buffer) {
   return 'written';
 }
 
+async function dismissOverlays(page) {
+  const selectors = [
+    'button:has-text("Accept")',
+    'button:has-text("Accept all")',
+    'button:has-text("Accept All")',
+    'button:has-text("Got it")',
+    'button:has-text("I agree")',
+    'button:has-text("Allow all")',
+    '[id*="cookie" i] button',
+    '[class*="cookie" i] button',
+    '[aria-label*="cookie" i]',
+    '[data-testid*="cookie" i] button',
+  ];
+
+  for (const selector of selectors) {
+    try {
+      const el = page.locator(selector).first();
+      if (await el.isVisible({ timeout: 500 })) {
+        await el.click({ timeout: 2000 });
+        await page.waitForTimeout(500);
+      }
+    } catch {
+      // not found or not clickable
+    }
+  }
+
+  // Hide fixed cookie banners that can't be dismissed
+  await page
+    .addStyleTag({
+      content: `
+        [class*="cookie" i],
+        [id*="cookie" i],
+        [aria-label*="cookie" i] {
+          display: none !important;
+        }
+      `,
+    })
+    .catch(() => {});
+}
+
 async function captureSite(browser, site) {
   const siteDir = path.join(OUT_DIR, site.slug);
   await mkdir(siteDir, { recursive: true });
@@ -118,11 +158,11 @@ async function captureSite(browser, site) {
   try {
     await page.goto(site.url, { waitUntil: 'networkidle', timeout: 60000 });
     await page.waitForTimeout(1500);
+    await dismissOverlays(page);
+    await page.waitForTimeout(500);
 
     // Poster — above-fold screenshot
     const posterBuffer = await page.screenshot({ type: 'png', fullPage: false });
-    const posterPath = path.join(siteDir, 'poster.webp');
-    // Store as PNG (Next.js Image handles PNG; rename for consistency with plan)
     const posterPngPath = path.join(siteDir, 'poster.png');
     const posterStatus = await writeIfChanged(posterPngPath, posterBuffer);
     results.poster = posterStatus;

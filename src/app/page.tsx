@@ -2,7 +2,6 @@ import { Navigation } from '@/components/Navigation';
 import { HeroIntro } from '@/components/hero/HeroIntro';
 import { AboutSection } from '@/components/sections/AboutSection';
 import { ExpertiseSection } from '@/components/sections/ExpertiseSection';
-import { PinnedGitHubSection } from '@/components/projects/PinnedGitHubSection';
 import { ProjectsSection } from '@/components/sections/ProjectsSection';
 import { AutomationLabSection } from '@/components/sections/AutomationLabSection';
 import { TechStackSection } from '@/components/sections/TechStackSection';
@@ -18,7 +17,6 @@ export default function HomePage() {
         <HeroIntro />
         <AboutSection />
         <ExpertiseSection />
-        <PinnedGitHubSection />
         <ProjectsSection />
         <AutomationLabSection />
         <TechStackSection />
