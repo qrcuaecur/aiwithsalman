@@ -1,68 +1,61 @@
 export const profile = {
   name: {
-    first: 'SALMAN',
-    middle: 'IQBAL',
-    last: 'JOYIA',
-    full: 'Salman Iqbal Joyia',
+    first: 'Salman',
+    last: 'Joyia',
+    full: 'Salman Joyia',
+    legal: 'Muhammad Salman Iqbal',
+    brand: 'Salman',
   },
-  roles: [
-    'AI Automation Engineer',
-    'FastAPI Developer',
-    'AI/ML Developer & Researcher',
-    'Data Science Consultant',
-    'Full-Stack Web Developer',
-  ],
-  tagline: 'AI AUTOMATION ENGINEER · FASTAPI DEVELOPER · AI/ML RESEARCHER',
+  role: 'Full-Stack AI Engineer',
+  positioning: 'Full-Stack AI Engineer · Python Developer · Generative AI & Intelligent Automation',
+  availability: 'Available for projects',
   subtitle:
-    'I build intelligent automation systems, scalable FastAPI backends, AI/ML workflows, and high-performance web experiences that turn complex ideas into production-ready digital products.',
+    'I build intelligent automation systems, scalable FastAPI backends, AI/ML workflows, and high-performance web experiences.',
   email: 'salmanjoyiaa@gmail.com',
   github: 'https://github.com/salmanjoyiaa',
+  githubHandle: 'salmanjoyiaa',
   linkedin: 'https://linkedin.com/in/salmanjoyiaa',
   siteUrl: 'https://aiwithsalman.vercel.app',
-  portrait: '/images/salman-portrait.png',
-  credibilityChips: [
-    'AI/ML',
-    'FastAPI',
-    'Automation',
-    'React / Next.js',
-    'Data Science',
-    'Backend Systems',
-  ],
+  portrait: {
+    src: '/images/salman-portrait.webp',
+    width: 848,
+    height: 1024,
+    alt: 'Portrait of Salman Joyia wearing a black blazer and white shirt',
+  },
   stats: [
-    { label: 'Years Experience', value: '3+' },
-    { label: 'Projects Delivered', value: '15+' },
-    { label: 'Certifications', value: '1' },
+    { label: 'Projects delivered', value: '15+' },
+    { label: 'Microsoft Azure AI Fundamentals', value: 'AI-900' },
   ],
   certification: {
     title: 'Microsoft AI-900',
+    name: 'Azure AI Fundamentals',
     description:
-      'Azure AI Fundamentals certification demonstrating proficiency in AI concepts, machine learning, and responsible AI practices.',
-    status: 'Verified certification',
+      'Microsoft certification covering core AI and machine learning concepts, Azure AI services, and responsible AI practices.',
   },
   about: {
-    headline: 'Building at the intersection of intelligence, automation, and engineering.',
+    headline: 'Engineering across the model, the API, and the interface.',
     paragraphs: [
-      'I work at the intersection of artificial intelligence, backend engineering, automation, and modern web development. I build intelligent systems, scalable APIs, dashboards, predictive models, and automation tools that solve real-world problems.',
-      "I'm an AI Automation Engineer specializing in building intelligent automation systems using n8n, Make.com, FastAPI, AI agents, and cloud APIs. I design end-to-end automation solutions that reduce manual work, improve operational efficiency, and integrate AI into real business workflows.",
-      'With hands-on experience in AI systems, reinforcement learning, computer vision, backend engineering, and automation pipelines, I focus on practical, deployable solutions that create measurable business value.',
+      'I am a full-stack AI engineer working across Python backends, generative AI, and modern web front ends. Most of my work sits where those meet: retrieval-augmented assistants, agent workflows, FastAPI services, and the Next.js interfaces people use to operate them.',
+      'On the automation side I design workflows with n8n and Make.com and connect them to APIs, databases, and language models, so repetitive operational work runs without manual hand-offs.',
+      'I prefer systems that can be checked: typed and validated APIs, automated tests, deterministic graders for agent output, and a human review step wherever an AI draft could reach a customer.',
     ],
     highlights: [
       {
-        title: 'Reinforcement Learning',
+        title: 'Generative AI',
         description:
-          'Q-Learning, DQN, PPO, SAC, A3C — building intelligent agents that learn from environment interactions.',
+          'RAG pipelines over uploaded documents, LLM applications with structured output validation, and agent workflows with explicit review gates.',
       },
       {
-        title: 'AI Systems',
+        title: 'Backend and web',
         description:
-          'LLM integration, AI chatbots, computer vision, model inference — deploying AI into production workflows.',
+          'FastAPI services with Pydantic models, Postgres and Supabase data layers, and React and Next.js dashboards built in TypeScript.',
       },
     ],
   },
   contact: {
-    headline: "Let's build intelligent systems that feel effortless.",
+    headline: 'Have a system that needs building?',
     subtext:
-      'Available for AI automation, FastAPI backend systems, data science consulting, full-stack development, and intelligent workflow products.',
+      'Available for generative AI applications, FastAPI backends, workflow automation, and full-stack web projects.',
   },
 } as const;
 

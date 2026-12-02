@@ -24,3 +24,6 @@ ar/
 *.sln
 *.sw?
 .env
+
+qa-screenshots/
+tsconfig.tsbuildinfo

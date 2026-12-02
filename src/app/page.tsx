@@ -1,4 +1,5 @@
 import { Navigation } from '@/components/Navigation';
+import { Footer } from '@/components/Footer';
 import { HeroIntro } from '@/components/hero/HeroIntro';
 import { AboutSection } from '@/components/sections/AboutSection';
 import { ExpertiseSection } from '@/components/sections/ExpertiseSection';
@@ -24,6 +25,7 @@ export default function HomePage() {
         <ServicesSection />
         <ContactSection />
       </main>
+      <Footer />
     </>
   );
 }

@@ -1,220 +1,172 @@
+export type ExpertiseIcon = 'brain' | 'server' | 'layout' | 'database' | 'wrench';
+
 export interface ExpertiseCategory {
   id: string;
   title: string;
   description: string;
-  focusAreas: string[];
-  icon: string;
+  skills: string[];
+  icon: ExpertiseIcon;
 }
 
 export const expertiseCategories: ExpertiseCategory[] = [
   {
-    id: 'ai-ml',
-    title: 'AI & Machine Learning',
+    id: 'ai-engineering',
+    title: 'AI Engineering',
     description:
-      'Designing and deploying intelligent systems — from reinforcement learning agents to LLM integrations and computer vision pipelines.',
-    focusAreas: [
-      'Reinforcement Learning',
-      'Deep Learning',
-      'NLP',
-      'LLM Integration',
-      'Computer Vision',
-      'Model Inference',
+      'Retrieval-augmented assistants, LLM applications, and agent workflows built in Python.',
+    skills: [
+      'Python',
+      'RAG',
+      'LLM Applications',
+      'AI Agents',
+      'LangChain',
+      'LangGraph',
+      'LlamaIndex',
+      'FAISS',
+      'ChromaDB',
     ],
     icon: 'brain',
   },
   {
     id: 'backend',
-    title: 'Backend Engineering',
+    title: 'Backend',
     description:
-      'Building scalable, production-grade APIs and backend systems with FastAPI, Python, and modern async patterns.',
-    focusAreas: [
+      'Typed, validated APIs and the services behind them, from request models to third-party integrations.',
+    skills: [
       'FastAPI',
       'REST APIs',
-      'WebSockets',
-      'Background Tasks',
-      'Microservices',
-      'Docker',
+      'Pydantic',
+      'Asynchronous processing',
+      'Service integrations',
     ],
     icon: 'server',
   },
   {
-    id: 'automation',
-    title: 'Automation Systems',
-    description:
-      'End-to-end workflow automation using n8n, Make.com, and custom integrations that eliminate manual processes.',
-    focusAreas: [
-      'n8n Workflows',
-      'Make.com',
-      'AI Agents',
-      'API Integrations',
-      'Webhooks',
-      'Business Process Automation',
-    ],
-    icon: 'workflow',
-  },
-  {
-    id: 'data-science',
-    title: 'Data Science',
-    description:
-      'Predictive modeling, data analysis, and dashboard automation that turn raw data into actionable business insights.',
-    focusAreas: [
-      'Predictive Modeling',
-      'Data Analysis',
-      'Pandas / NumPy',
-      'Scikit-learn',
-      'Dashboard Automation',
-      'Analytics Pipelines',
-    ],
-    icon: 'chart',
-  },
-  {
     id: 'frontend',
-    title: 'Frontend Engineering',
+    title: 'Frontend',
     description:
-      'Modern, performant web interfaces with React, Next.js, and TypeScript — built for speed and user experience.',
-    focusAreas: [
+      'Interfaces and dashboards that stay fast and usable on every screen size.',
+    skills: [
       'React',
       'Next.js',
       'TypeScript',
+      'JavaScript',
       'Tailwind CSS',
-      'Responsive Design',
-      'Performance Optimization',
+      'Responsive dashboards',
     ],
     icon: 'layout',
   },
   {
-    id: 'cloud-db',
-    title: 'Cloud / Databases',
+    id: 'data-ml',
+    title: 'Data and ML',
     description:
-      'Cloud infrastructure, database design, and deployment strategies for reliable, scalable production systems.',
-    focusAreas: [
-      'AWS / Azure',
-      'PostgreSQL',
-      'MongoDB',
-      'Firebase',
-      'SQL',
-      'Git & GitHub',
-    ],
-    icon: 'cloud',
+      'Relational and document stores for application data, plus the Python stack for model work.',
+    skills: ['PostgreSQL', 'MongoDB', 'Supabase', 'PyTorch', 'CNN', 'NumPy', 'pandas'],
+    icon: 'database',
+  },
+  {
+    id: 'engineering-tools',
+    title: 'Engineering Tools',
+    description:
+      'Containers, CI, and automated tests that keep a project reproducible and safe to change.',
+    skills: ['Docker', 'Git', 'GitHub Actions', 'Pytest', 'Playwright', 'Vercel'],
+    icon: 'wrench',
   },
 ];
 
-export const techStackGroups = {
-  Languages: ['Python', 'JavaScript', 'TypeScript', 'SQL'],
-  'AI / ML': ['TensorFlow', 'PyTorch', 'Scikit-learn', 'Pandas', 'NumPy'],
-  Backend: ['FastAPI', 'Flask', 'Node.js', 'Docker', 'APIs'],
-  'Frontend & Tools': [
-    'React',
-    'Next.js',
-    'n8n',
-    'Make.com',
-    'MongoDB',
-    'Firebase',
-    'GitHub',
-  ],
-} as const;
+/** Tech stack mirrors the expertise groups and adds the workflow-automation tools. */
+export const techStackGroups: { title: string; items: string[] }[] = [
+  ...expertiseCategories.map((category) => ({
+    title: category.title,
+    items: category.skills,
+  })),
+  { title: 'Automation', items: ['n8n', 'Make.com'] },
+];
 
-export const techStack = [
-  'Python',
-  'JavaScript',
-  'TypeScript',
-  'React',
-  'Next.js',
-  'Node.js',
-  'FastAPI',
-  'Flask',
-  'TensorFlow',
-  'PyTorch',
-  'Scikit-learn',
-  'Pandas',
-  'NumPy',
-  'SQL',
-  'MongoDB',
-  'Firebase',
-  'n8n',
-  'Make.com',
-  'Docker',
-  'GitHub',
-  'APIs',
-] as const;
+export interface AutomationLabItem {
+  id: string;
+  title: string;
+  description: string;
+  tags: string[];
+}
 
-export const automationLabItems = [
+export const automationLabItems: AutomationLabItem[] = [
   {
-    id: 'workflow-automation',
-    title: 'Intelligent Workflow Automation',
+    id: 'rag-assistants',
+    title: 'RAG support assistants',
     description:
-      'n8n and Make.com pipelines that connect CRM, accounting, email, and custom APIs into seamless automated workflows.',
-    tags: ['n8n', 'Make.com', 'API Integration'],
+      'Documents are uploaded, chunked, and indexed in ChromaDB. Answers are generated from the retrieved chunks and shown with their sources.',
+    tags: ['RAG', 'ChromaDB', 'FastAPI'],
   },
   {
-    id: 'ai-backends',
-    title: 'AI-Assisted Backend Systems',
+    id: 'agent-evals',
+    title: 'Agent evaluation harnesses',
     description:
-      'FastAPI backends that power AI inference, real-time predictions, and intelligent webhook processing at scale.',
-    tags: ['FastAPI', 'Python', 'Webhooks'],
+      'Benchmark tasks with an expected output schema, agent runs, and deterministic graders that score each run and list the checks that failed.',
+    tags: ['AI Agents', 'Pydantic', 'Pytest'],
+  },
+  {
+    id: 'ai-ops-dashboards',
+    title: 'AI operations dashboards',
+    description:
+      'Ticket triage with classification, knowledge retrieval, drafted replies, and escalation rules. Drafts wait for human review before anything is sent.',
+    tags: ['LLM Applications', 'React', 'TypeScript'],
+  },
+  {
+    id: 'fastapi-backends',
+    title: 'FastAPI backends',
+    description:
+      'REST APIs with Pydantic request and response models, SQLAlchemy persistence, Docker images, and Pytest coverage for the critical paths.',
+    tags: ['FastAPI', 'REST APIs', 'Docker'],
+  },
+  {
+    id: 'workflow-automation',
+    title: 'n8n and Make.com workflows',
+    description:
+      'Multi-step workflows triggered by webhooks or schedules that move data between business tools and call language models where a step needs one.',
+    tags: ['n8n', 'Make.com', 'Webhooks'],
   },
   {
     id: 'api-integrations',
-    title: 'API Integrations',
+    title: 'API integrations',
     description:
-      'Reliable API-to-API synchronization with data transformation, error handling, and zero manual intervention.',
-    tags: ['REST APIs', 'Webhooks', 'Python'],
-  },
-  {
-    id: 'data-pipelines',
-    title: 'Data Pipelines',
-    description:
-      'Automated data extraction from emails, documents, and databases with transformation and scheduled reporting.',
-    tags: ['Data Processing', 'Automation', 'ETL'],
-  },
-  {
-    id: 'predictive-analytics',
-    title: 'Predictive Analytics',
-    description:
-      'Machine learning models and dashboards that forecast trends and deliver actionable business insights.',
-    tags: ['ML', 'Scikit-learn', 'Dashboards'],
-  },
-  {
-    id: 'ml-prototypes',
-    title: 'Machine Learning Prototypes',
-    description:
-      'Rapid ML prototypes — from NLP experiments to computer vision systems — designed for production deployment.',
-    tags: ['PyTorch', 'TensorFlow', 'NLP'],
+      'Connections between web applications and outside services such as Supabase, messaging, and email providers, with input validated at the boundary.',
+    tags: ['Service integrations', 'Supabase', 'REST APIs'],
   },
 ];
 
 export const serviceSteps = [
   {
     number: '01',
-    title: 'Understand Problem',
+    title: 'Understand the problem',
     description:
-      'Deep dive into business challenges, goals, and current workflows to identify automation opportunities.',
+      'Review the goal, the current workflow, and the constraints to find where software or automation actually helps.',
   },
   {
     number: '02',
-    title: 'Design Workflow',
+    title: 'Design the system',
     description:
-      'Architect a clear automation solution, mapping data flows, integrations, and AI components needed.',
+      'Map the data flow, the integrations, and the AI components, and agree what will be built before any code is written.',
   },
   {
     number: '03',
-    title: 'Build & Integrate',
+    title: 'Build and integrate',
     description:
-      'Using n8n, Make.com, FastAPI, or custom code, build the system and integrate all necessary APIs and services.',
+      'Implement with FastAPI, Next.js, n8n, or Make.com as the job requires, and connect the APIs and services involved.',
   },
   {
     number: '04',
-    title: 'Test & Optimize',
+    title: 'Test and ship',
     description:
-      'Thorough testing, performance optimization, and deployment to production with ongoing monitoring and support.',
+      'Verify behaviour with automated tests and real scenarios, deploy, and hand over with documentation.',
   },
 ];
 
 export const serviceAreas = [
-  'AI Automation & Workflow Design',
-  'FastAPI Backend Development',
-  'Data Science & Predictive Modeling',
-  'Full-Stack Web Applications',
-  'API Integration & Data Pipelines',
-  'ML Prototypes & AI Systems',
+  'Generative AI and RAG applications',
+  'AI agents and workflow automation',
+  'FastAPI backend development',
+  'Full-stack web applications',
+  'API and service integrations',
+  'Dashboards and internal tools',
 ];

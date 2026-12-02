@@ -1,97 +1,105 @@
 'use client';
 
 import { useState } from 'react';
-import { motion, AnimatePresence } from 'motion/react';
-import { projects } from '@/data/projects';
+import { ChevronDown } from 'lucide-react';
+import { INITIAL_PROJECT_COUNT, projects } from '@/data/projects';
 import type { ProjectCategory } from '@/data/projects';
 import { SectionHeading } from '@/components/ui/SectionHeading';
+import { Reveal } from '@/components/ui/Reveal';
 import { ProjectShowcaseCard } from '@/components/projects/ProjectShowcaseCard';
-import { usePrefersReducedMotion } from '@/hooks/usePrefersReducedMotion';
+import { useLenisScroll } from '@/context/LenisContext';
 import { cn } from '@/lib/utils';
 
-const allCategories: ProjectCategory[] = [
-  'Automation',
-  'Backend',
-  'AI/ML',
-  'Full-Stack',
-  'Data Science',
+type Filter = ProjectCategory | 'all';
+
+const categoryOrder: ProjectCategory[] = ['AI Engineering', 'Full-Stack'];
+const filters: { value: Filter; label: string }[] = [
+  { value: 'all', label: 'All' },
+  ...categoryOrder
+    .filter((category) => projects.some((project) => project.category === category))
+    .map((category) => ({ value: category, label: category })),
 ];
 
 export function ProjectsSection() {
-  const [activeFilter, setActiveFilter] = useState<ProjectCategory | 'all'>('all');
-  const prefersReducedMotion = usePrefersReducedMotion();
+  const [activeFilter, setActiveFilter] = useState<Filter>('all');
+  const [showAll, setShowAll] = useState(false);
+  const scrollTo = useLenisScroll();
 
-  const filteredProjects =
+  const matching =
     activeFilter === 'all'
       ? projects
-      : projects.filter((p) => p.category === activeFilter);
+      : projects.filter((project) => project.category === activeFilter);
 
-  const availableCategories = allCategories.filter((cat) =>
-    projects.some((p) => p.category === cat),
-  );
+  // The "show all" control only applies to the unfiltered list.
+  const canCollapse = activeFilter === 'all' && matching.length > INITIAL_PROJECT_COUNT;
+  const visible = canCollapse && !showAll ? matching.slice(0, INITIAL_PROJECT_COUNT) : matching;
 
   return (
-    <section id="projects" className="section-surface py-16 sm:py-24 lg:py-32">
+    <section id="projects" aria-labelledby="projects-heading" className="section-pad">
       <div className="section-container">
         <SectionHeading
+          id="projects-heading"
           label="Projects"
-          title="Production builds"
-          subtitle="Shipped client sites — hover any preview to watch the walkthrough."
+          title="Selected work"
+          subtitle="Live products and open-source builds. Each card lists what is implemented, the stack, and where to find the code."
         />
 
-        <div className="mb-8 sm:mb-10 mobile-scroll-row sm:flex sm:flex-wrap sm:gap-2">
-          <button
-            type="button"
-            onClick={() => setActiveFilter('all')}
-            className={cn(
-              'rounded-full border px-4 py-2 font-mono text-xs uppercase tracking-[0.12em] transition-all duration-300 cursor-pointer whitespace-nowrap min-h-[40px]',
-              activeFilter === 'all'
-                ? 'border-cinematic-orange/40 bg-cinematic-orange/15 text-white shadow-[0_0_16px_rgba(232,122,58,0.15)]'
-                : 'border-white/10 bg-white/[0.04] text-cinematic-muted hover:border-white/20 hover:text-white',
-            )}
-          >
-            All
-          </button>
-          {availableCategories.map((cat) => (
-            <button
-              key={cat}
-              type="button"
-              onClick={() => setActiveFilter(cat)}
-              className={cn(
-                'rounded-full border px-4 py-2 font-mono text-xs uppercase tracking-[0.12em] transition-all duration-300 cursor-pointer whitespace-nowrap min-h-[40px]',
-                activeFilter === cat
-                  ? 'border-cinematic-orange/40 bg-cinematic-orange/15 text-white shadow-[0_0_16px_rgba(232,122,58,0.15)]'
-                  : 'border-white/10 bg-white/[0.04] text-cinematic-muted hover:border-white/20 hover:text-white',
-              )}
-            >
-              {cat}
-            </button>
-          ))}
+        <div
+          className="mobile-scroll-row -mx-1 mb-8 px-1 py-1 sm:mb-10 sm:flex-wrap"
+          role="group"
+          aria-label="Filter projects by category"
+        >
+          {filters.map((filter) => {
+            const isActive = activeFilter === filter.value;
+
+            return (
+              <button
+                key={filter.value}
+                type="button"
+                onClick={() => setActiveFilter(filter.value)}
+                aria-pressed={isActive}
+                className={cn(
+                  'min-h-[44px] whitespace-nowrap rounded-full border px-5 font-mono text-xs uppercase tracking-[0.14em] transition-colors duration-200',
+                  isActive
+                    ? 'border-cinematic-orange text-white'
+                    : 'border-white/15 text-cinematic-muted hover:border-white/40 hover:text-white',
+                )}
+              >
+                {filter.label}
+              </button>
+            );
+          })}
         </div>
 
-        <motion.div
-          layout={!prefersReducedMotion}
-          className="grid gap-5 sm:gap-6 md:grid-cols-2 lg:gap-8"
-        >
-          <AnimatePresence mode="popLayout">
-            {filteredProjects.map((project, i) => (
-              <motion.div
-                key={project.id}
-                layout={!prefersReducedMotion}
-                initial={prefersReducedMotion ? false : { opacity: 0, scale: 0.95 }}
-                animate={{ opacity: 1, scale: 1 }}
-                exit={prefersReducedMotion ? undefined : { opacity: 0, scale: 0.95 }}
-                transition={{ duration: 0.35, delay: i * 0.04 }}
-              >
-                <ProjectShowcaseCard project={project} index={i} />
-              </motion.div>
-            ))}
-          </AnimatePresence>
-        </motion.div>
+        <ul className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:gap-8">
+          {visible.map((project, index) => (
+            <Reveal as="li" key={project.id} delay={(index % 2) * 0.06}>
+              <ProjectShowcaseCard project={project} />
+            </Reveal>
+          ))}
+        </ul>
 
-        {filteredProjects.length === 0 && (
-          <div className="py-16 text-center">
-            <p className="text-cinematic-muted font-mono text-sm">No projects in this category yet.</p>
+        {canCollapse && (
+          <div className="mt-10 flex justify-center">
+            <button
+              type="button"
+              aria-expanded={showAll}
+              onClick={() => {
+                if (showAll) scrollTo('#projects');
+                setShowAll((value) => !value);
+              }}
+              className="inline-flex min-h-[48px] items-center gap-2 rounded-full border border-white/30 px-6 text-sm font-medium text-cinematic-text transition-colors duration-200 hover:border-white/60 hover:bg-white/5"
+            >
+              {showAll ? 'Show fewer projects' : `Show all ${matching.length} projects`}
+              <ChevronDown
+                size={16}
+                className={cn(
+                  'transition-transform duration-300 ease-out-quart',
+                  showAll && 'rotate-180',
+                )}
+                aria-hidden="true"
+              />
+            </button>
           </div>
         )}
       </div>

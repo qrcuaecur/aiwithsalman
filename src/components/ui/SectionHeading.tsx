@@ -1,13 +1,12 @@
-'use client';
-
-import { motion } from 'motion/react';
-import { usePrefersReducedMotion } from '@/hooks/usePrefersReducedMotion';
+import { cn } from '@/lib/utils';
+import { Reveal } from './Reveal';
 
 interface SectionHeadingProps {
   label?: string;
   title: string;
   subtitle?: string;
   align?: 'left' | 'center';
+  id?: string;
 }
 
 export function SectionHeading({
@@ -15,27 +14,27 @@ export function SectionHeading({
   title,
   subtitle,
   align = 'left',
+  id,
 }: SectionHeadingProps) {
-  const prefersReducedMotion = usePrefersReducedMotion();
-  const alignClass = align === 'center' ? 'text-center mx-auto' : 'text-left';
-
   return (
-    <motion.div
-      className={`mb-8 sm:mb-12 lg:mb-16 max-w-3xl ${alignClass}`}
-      initial={prefersReducedMotion ? false : { opacity: 0, y: 24 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: '-80px' }}
-      transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+    <Reveal
+      className={cn(
+        'mb-10 max-w-3xl sm:mb-14 lg:mb-16',
+        align === 'center' ? 'mx-auto text-center' : 'text-left',
+      )}
     >
-      {label && <p className="section-label mb-2 sm:mb-3">{label}</p>}
-      <h2 className="font-display text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-medium leading-[1.1] sm:leading-tight text-white">
+      {label && <p className="section-label mb-3 sm:mb-4">{label}</p>}
+      <h2
+        id={id}
+        className="text-balance font-display text-3xl font-medium leading-[1.1] text-white sm:text-4xl lg:text-5xl"
+      >
         {title}
       </h2>
       {subtitle && (
-        <p className="mt-3 sm:mt-4 text-sm sm:text-base lg:text-lg text-cinematic-muted leading-relaxed">
+        <p className="mt-4 text-pretty text-base leading-relaxed text-cinematic-muted lg:text-lg">
           {subtitle}
         </p>
       )}
-    </motion.div>
+    </Reveal>
   );
 }

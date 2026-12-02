@@ -1,86 +1,73 @@
 'use client';
 
+import { ArrowRight, Github } from 'lucide-react';
 import { profile } from '@/data/profile';
-import { MagneticButton } from '@/components/ui/MagneticButton';
+import { Button } from '@/components/ui/Button';
 import { useLenisScroll } from '@/context/LenisContext';
-import { usePrefersReducedMotion } from '@/hooks/usePrefersReducedMotion';
-import { ArrowRight, Github, Mail } from 'lucide-react';
 
-interface HeroContentProps {
-  onScrollToProjects?: () => void;
-  onScrollToContact?: () => void;
+/** Stagger position within the hero entrance, in milliseconds. */
+function step(ms: number) {
+  return { '--intro-step': `${ms}ms` } as React.CSSProperties;
 }
 
-export function HeroContent({ onScrollToProjects, onScrollToContact }: HeroContentProps) {
+export function HeroContent() {
   const scrollTo = useLenisScroll();
-  const prefersReducedMotion = usePrefersReducedMotion();
 
   return (
-    <div className="hero-content flex flex-col justify-center text-center lg:text-left order-2 lg:order-1">
-      <div className="hero-tagline hero-animate-pending mb-4 sm:mb-6 flex items-center gap-2 justify-center lg:justify-start">
-        <span className="inline-flex items-center gap-2 rounded-full border border-cinematic-orange/25 bg-cinematic-orange/5 px-3 sm:px-4 py-1.5 sm:py-2 font-mono text-[10px] sm:text-xs text-cinematic-orange">
-          <span className="text-cinematic-muted">$</span>
-          <span>ai --build production</span>
-          {!prefersReducedMotion && (
-            <span className="terminal-caret inline-block h-3.5 w-px bg-cinematic-orange" />
-          )}
+    <div className="flex flex-col pb-10 pt-28 sm:pt-32 md:w-1/2 md:py-28 md:pr-10">
+      <p className="intro-item section-label mb-5 sm:mb-6" style={step(0)}>
+        {profile.availability}
+      </p>
+
+      <h1
+        id="hero-heading"
+        className="font-display text-[clamp(3.25rem,17vw,5.5rem)] font-medium uppercase leading-[0.92] tracking-[-0.01em] md:text-[clamp(3.25rem,8.2vw,9.5rem)]"
+      >
+        <span className="intro-item block text-white" style={step(80)}>
+          {profile.name.first}
+        </span>{' '}
+        <span className="intro-item block text-cinematic-orange" style={step(160)}>
+          {profile.name.last}
         </span>
-      </div>
+      </h1>
 
-      <div className="hero-name mb-4 sm:mb-6 space-y-0">
-        {([profile.name.first, profile.name.middle, profile.name.last] as const).map(
-          (part, index) => (
-            <h1
-              key={part}
-              className={`hero-name-line hero-animate-pending font-display text-4xl font-medium leading-[0.95] tracking-tight sm:text-5xl md:text-6xl lg:text-7xl xl:text-8xl ${
-                index === 0 ? 'text-gradient-orange' : 'text-white'
-              }`}
-            >
-              {part}
-            </h1>
-          ),
-        )}
-      </div>
-
-      <p className="hero-subtitle hero-animate-pending mb-6 sm:mb-8 max-w-xl text-sm sm:text-base leading-relaxed text-cinematic-muted sm:text-lg mx-auto lg:mx-0 px-1 sm:px-0">
+      <p
+        className="intro-item mt-6 max-w-[34rem] text-pretty text-base leading-relaxed text-cinematic-muted sm:text-lg lg:mt-8"
+        style={step(260)}
+      >
         {profile.subtitle}
       </p>
 
-      <div className="hero-ctas hero-animate-pending mb-6 sm:mb-8 flex flex-col sm:flex-row flex-wrap gap-3 sm:justify-center lg:justify-start px-1 sm:px-0">
-        <MagneticButton
+      <div
+        className="intro-item mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap lg:mt-10"
+        style={step(340)}
+      >
+        <Button
           variant="primary"
-          onClick={onScrollToProjects ?? (() => scrollTo('#projects'))}
-          ariaLabel="View projects"
+          href="#projects"
+          onClick={(event) => {
+            event.preventDefault();
+            scrollTo('#projects');
+          }}
+          className="w-full sm:w-auto"
         >
           View Projects
-          <ArrowRight size={16} aria-hidden="true" />
-        </MagneticButton>
-        <MagneticButton
+          <ArrowRight
+            size={18}
+            aria-hidden="true"
+            className="transition-transform duration-200 ease-out-quart group-hover:translate-x-0.5"
+          />
+        </Button>
+        <Button
           variant="secondary"
           href={profile.github}
           external
-          ariaLabel="Explore GitHub profile"
+          ariaLabel="Explore GitHub (opens in a new tab)"
+          className="w-full sm:w-auto"
         >
-          <Github size={16} aria-hidden="true" />
+          <Github size={18} aria-hidden="true" />
           Explore GitHub
-        </MagneticButton>
-        <MagneticButton
-          variant="ghost"
-          onClick={onScrollToContact ?? (() => scrollTo('#contact'))}
-          ariaLabel="Contact me"
-        >
-          <Mail size={16} aria-hidden="true" />
-          Contact Me
-        </MagneticButton>
-      </div>
-
-      {/* Scrollable chips on mobile, wrapping on desktop */}
-      <div className="hero-chips hero-animate-pending mobile-scroll-row sm:flex sm:flex-wrap sm:gap-2 sm:justify-center lg:justify-start">
-        {profile.credibilityChips.map((chip) => (
-          <span key={chip} className="chip-mono whitespace-nowrap">
-            {chip}
-          </span>
-        ))}
+        </Button>
       </div>
     </div>
   );

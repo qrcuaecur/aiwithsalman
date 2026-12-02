@@ -10,8 +10,21 @@ const OUT_DIR = path.join(ROOT, 'public', 'project-demos');
 
 const VIEWPORT = { width: 1280, height: 720 };
 
-/** @type {Array<{ slug: string; url: string; scrollSteps: Array<{ y: number; wait: number }>; clickSelectors?: string[]; clipLabels?: string[] }>} */
+/** @type {Array<{ slug: string; url: string; settleMs?: number; scrollSteps: Array<{ y: number; wait: number }>; clickSelectors?: string[]; clipLabels?: string[] }>} */
 const SITES = [
+  {
+    slug: 'pryme-teams',
+    url: 'https://prymeteams.com/',
+    // The site shows a branded splash on first load; wait for it to clear.
+    settleMs: 4500,
+    scrollSteps: [
+      { y: 0, wait: 2000 },
+      { y: 700, wait: 1500 },
+      { y: 1400, wait: 1500 },
+      { y: 0, wait: 1000 },
+    ],
+    clipLabels: ['Hero', 'Services', 'Detail'],
+  },
   {
     slug: 'urban-saudi',
     url: 'https://www.theurbanrealestate.com/',
@@ -157,7 +170,7 @@ async function captureSite(browser, site) {
 
   try {
     await page.goto(site.url, { waitUntil: 'networkidle', timeout: 60000 });
-    await page.waitForTimeout(1500);
+    await page.waitForTimeout(site.settleMs ?? 1500);
     await dismissOverlays(page);
     await page.waitForTimeout(500);
 
@@ -238,13 +251,23 @@ async function captureSite(browser, site) {
 async function main() {
   console.log('Capturing project demos with Playwright...\n');
 
+  // Optional slugs on the command line limit the run, e.g.
+  //   node scripts/capture-project-demos.mjs pryme-teams
+  const only = process.argv.slice(2);
+  const sites = only.length > 0 ? SITES.filter((site) => only.includes(site.slug)) : SITES;
+  if (sites.length === 0) {
+    console.error(`No matching sites for: ${only.join(', ')}`);
+    process.exitCode = 1;
+    return;
+  }
+
   const browser = await chromium.launch({ headless: true });
 
   let downloaded = 0;
   let unchanged = 0;
   let failed = 0;
 
-  for (const site of SITES) {
+  for (const site of sites) {
     try {
       const result = await captureSite(browser, site);
       const parts = [];

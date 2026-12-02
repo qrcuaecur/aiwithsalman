@@ -1,230 +1,229 @@
 'use client';
 
-import { useMemo, useState } from 'react';
+import { useId, useMemo, useState } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
-import { ChevronDown, ExternalLink, Github, Check } from 'lucide-react';
+import { ArrowUpRight, Check, ChevronDown, Github } from 'lucide-react';
 import type { Project } from '@/data/projects';
-import { GlassCard } from '@/components/ui/GlassCard';
-import { SpotlightCard } from './SpotlightCard';
 import { ProjectDemoViewport } from './ProjectDemoViewport';
 import { MediaLightbox, type LightboxItem } from './MediaLightbox';
-import { usePrefersReducedMotion } from '@/hooks/usePrefersReducedMotion';
 import { cn } from '@/lib/utils';
 
-const statusColors: Record<Project['status'], string> = {
-  Production: 'bg-emerald-500/15 text-emerald-400 border-emerald-500/25',
-  Prototype: 'bg-amber-500/15 text-amber-400 border-amber-500/25',
-  Research: 'bg-blue-500/15 text-blue-400 border-blue-500/25',
-  'Client Work': 'bg-cinematic-orange/15 text-cinematic-orange border-cinematic-orange/25',
-};
+/** Features listed on the card before "More detail" is opened. */
+const VISIBLE_FEATURES = 3;
 
 function buildLightboxItems(project: Project): LightboxItem[] {
+  const { preview, title } = project;
+  if (!preview) return [];
+
   const items: LightboxItem[] = [];
 
-  if (project.preview.video) {
+  if (preview.video) {
     items.push({
       kind: 'video',
-      src: project.preview.video,
-      alt: `${project.title} demo`,
-      poster: project.preview.poster,
-    });
-  } else {
-    items.push({
-      kind: 'image',
-      src: project.preview.poster,
-      alt: `${project.title} preview`,
+      src: preview.video,
+      alt: `${title} walkthrough`,
+      poster: preview.poster,
     });
   }
 
-  project.preview.clips?.forEach((clip) => {
+  if (preview.animated) {
     items.push({
-      kind: 'image',
-      src: clip.src,
-      alt: clip.alt,
-      caption: clip.label,
+      kind: 'animated',
+      src: preview.animated,
+      alt: `${title} animated walkthrough`,
+      poster: preview.poster,
+      mediaType: 'gif',
     });
-  });
+  }
+
+  if (preview.clips?.length) {
+    preview.clips.forEach((clip) => {
+      items.push({ kind: 'image', src: clip.src, alt: clip.alt, caption: clip.label });
+    });
+  } else if (!preview.video && !preview.animated) {
+    items.push({ kind: 'image', src: preview.poster, alt: `${title} screenshot` });
+  }
 
   return items;
 }
 
-interface ProjectShowcaseCardProps {
-  project: Project;
-  index: number;
+function FeatureList({ features }: { features: string[] }) {
+  return (
+    <ul className="space-y-2">
+      {features.map((feature) => (
+        <li key={feature} className="flex items-start gap-2.5 text-sm text-cinematic-muted">
+          <Check
+            size={15}
+            className="mt-0.5 flex-shrink-0 text-cinematic-orange"
+            aria-hidden="true"
+          />
+          {feature}
+        </li>
+      ))}
+    </ul>
+  );
 }
 
-export function ProjectShowcaseCard({ project, index }: ProjectShowcaseCardProps) {
-  const prefersReducedMotion = usePrefersReducedMotion();
+interface ProjectShowcaseCardProps {
+  project: Project;
+  priority?: boolean;
+}
+
+const linkClass =
+  'inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full border px-5 text-sm font-medium transition-colors duration-200';
+
+export function ProjectShowcaseCard({ project, priority = false }: ProjectShowcaseCardProps) {
   const [expanded, setExpanded] = useState(false);
   const [lightboxOpen, setLightboxOpen] = useState(false);
+  const detailId = useId();
 
   const lightboxItems = useMemo(() => buildLightboxItems(project), [project]);
+  const visibleFeatures = project.features.slice(0, VISIBLE_FEATURES);
+  const remainingFeatures = project.features.slice(VISIBLE_FEATURES);
 
   return (
     <>
-      <motion.article
-        layout={!prefersReducedMotion}
-        initial={prefersReducedMotion ? false : { opacity: 0, y: 32 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, margin: '-40px' }}
-        transition={{ delay: index * 0.06, duration: 0.7 }}
-      >
-        <SpotlightCard>
-          <GlassCard hover tilt className="flex h-full flex-col overflow-hidden">
-            {/* Media first */}
-            <div className="p-3 sm:p-4">
-              <ProjectDemoViewport
-                preview={project.preview}
-                title={project.title}
-                liveUrl={project.liveUrl}
-                priority={index === 0}
-                onExpand={() => setLightboxOpen(true)}
-              />
-            </div>
+      <article className="card-surface-hover flex h-full flex-col overflow-hidden">
+        <div className="p-3 sm:p-4">
+          <ProjectDemoViewport
+            project={project}
+            priority={priority}
+            onExpand={lightboxItems.length > 0 ? () => setLightboxOpen(true) : undefined}
+          />
+        </div>
 
-            {/* Meta below */}
-            <div className="flex flex-1 flex-col border-t border-white/8 p-5 sm:p-6">
-              <div className="mb-2 flex items-start justify-between gap-3">
-                <div className="min-w-0">
-                  <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-cinematic-orange/70">
-                    {project.category}
-                  </span>
-                  <h3 className="mt-1 text-lg sm:text-xl font-semibold leading-tight text-white">
-                    {project.title}
-                  </h3>
-                </div>
-                <span
-                  className={cn(
-                    'flex-shrink-0 rounded-full border px-2.5 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-wide',
-                    statusColors[project.status],
-                  )}
-                >
-                  {project.status}
-                </span>
-              </div>
-
-              <p className="mb-4 text-sm leading-relaxed text-cinematic-muted">
-                {project.shortDescription}
-              </p>
-
-              <div className="mb-4 mobile-scroll-row sm:flex sm:flex-wrap sm:gap-1.5">
-                {project.techStack.map((tech) => (
-                  <span key={tech} className="chip-mono py-1 whitespace-nowrap">
-                    {tech}
-                  </span>
-                ))}
-              </div>
-
-              <div className="mt-auto flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-                <a
-                  href={project.liveUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center gap-2 rounded-full border border-cinematic-orange/40 bg-cinematic-orange/15 px-5 py-2.5 font-mono text-xs uppercase tracking-[0.12em] text-white transition-all duration-200 hover:border-cinematic-orange/60 hover:bg-cinematic-orange/25 hover:shadow-[0_0_20px_rgba(232,122,58,0.15)] cursor-pointer min-h-[44px]"
-                >
-                  <ExternalLink size={14} aria-hidden="true" />
-                  View live site
-                </a>
-
-                <div className="flex items-center gap-3">
-                  <button
-                    type="button"
-                    onClick={() => setExpanded((open) => !open)}
-                    aria-expanded={expanded}
-                    className="inline-flex items-center gap-1.5 font-mono text-xs uppercase tracking-[0.15em] text-cinematic-muted transition-colors duration-200 hover:text-white cursor-pointer min-h-[44px] px-1"
-                  >
-                    {expanded ? 'Less' : 'More detail'}
-                    <ChevronDown
-                      size={14}
-                      className={cn('transition-transform duration-300', expanded && 'rotate-180')}
-                      aria-hidden="true"
-                    />
-                  </button>
-
-                  {project.githubUrl && (
-                    <a
-                      href={project.githubUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      aria-label={`View ${project.title} on GitHub`}
-                      className="inline-flex items-center gap-1.5 font-mono text-xs text-cinematic-muted transition-colors duration-200 hover:text-white cursor-pointer min-h-[44px] px-1"
-                    >
-                      <Github size={14} aria-hidden="true" />
-                      GitHub
-                    </a>
-                  )}
-                </div>
-              </div>
-
-              <AnimatePresence>
-                {expanded && (
-                  <motion.div
-                    initial={{ height: 0, opacity: 0 }}
-                    animate={{ height: 'auto', opacity: 1 }}
-                    exit={{ height: 0, opacity: 0 }}
-                    transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-                    className="overflow-hidden"
-                  >
-                    <div className="mt-4 space-y-4 border-t border-white/8 pt-4">
-                      <p className="text-sm leading-relaxed text-cinematic-text/85">
-                        <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-cinematic-orange">
-                          Problem
-                        </span>
-                        <span className="mx-2 text-cinematic-muted">→</span>
-                        {project.problem}
-                      </p>
-
-                      <div>
-                        <p className="section-label mb-1.5 text-[10px] text-cinematic-muted">
-                          Solution
-                        </p>
-                        <p className="text-sm leading-relaxed text-cinematic-text/80">
-                          {project.solution}
-                        </p>
-                      </div>
-
-                      <div>
-                        <p className="section-label mb-2 text-[10px] text-cinematic-muted">
-                          Key Features
-                        </p>
-                        <ul className="space-y-1.5">
-                          {project.features.map((feature, i) => (
-                            <motion.li
-                              key={feature}
-                              initial={{ opacity: 0, x: -8 }}
-                              animate={{ opacity: 1, x: 0 }}
-                              transition={{ delay: i * 0.08, duration: 0.3 }}
-                              className="flex items-start gap-2 text-sm text-cinematic-text/80"
-                            >
-                              <Check
-                                size={14}
-                                className="mt-0.5 flex-shrink-0 text-cinematic-orange"
-                                aria-hidden="true"
-                              />
-                              {feature}
-                            </motion.li>
-                          ))}
-                        </ul>
-                      </div>
-
-                      <div className="rounded-xl border border-cinematic-orange/20 bg-cinematic-orange/5 p-3">
-                        <p className="section-label mb-1 text-[10px]">Impact</p>
-                        <p className="text-sm font-medium text-white">{project.impact}</p>
-                      </div>
-                    </div>
-                  </motion.div>
+        <div className="flex flex-1 flex-col px-5 pb-6 pt-2 sm:px-6">
+          <p className="flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-[11px] uppercase tracking-[0.18em] text-cinematic-subtle">
+            <span>{project.category}</span>
+            <span aria-hidden="true">/</span>
+            <span className="inline-flex items-center gap-1.5">
+              <span
+                className={cn(
+                  'h-1.5 w-1.5 rounded-full',
+                  project.status === 'Live' ? 'bg-cinematic-orange' : 'bg-white/40',
                 )}
-              </AnimatePresence>
-            </div>
-          </GlassCard>
-        </SpotlightCard>
-      </motion.article>
+                aria-hidden="true"
+              />
+              {project.status}
+            </span>
+          </p>
+
+          <h3 className="mt-2 font-display text-2xl leading-tight text-white">{project.title}</h3>
+
+          <p className="mt-3 text-sm leading-relaxed text-cinematic-muted">
+            {project.shortDescription}
+          </p>
+
+          <ul className="mt-4 flex flex-wrap gap-1.5" aria-label={`${project.title} tech stack`}>
+            {project.techStack.map((tech) => (
+              <li key={tech} className="chip-mono">
+                {tech}
+              </li>
+            ))}
+          </ul>
+
+          <div className="mt-5">
+            <h4 className="mb-2.5 font-mono text-[11px] uppercase tracking-[0.18em] text-cinematic-subtle">
+              Key functionality
+            </h4>
+            <FeatureList features={visibleFeatures} />
+          </div>
+
+          <AnimatePresence initial={false}>
+            {expanded && (
+              <motion.div
+                id={detailId}
+                initial={{ height: 0, opacity: 0 }}
+                animate={{ height: 'auto', opacity: 1 }}
+                exit={{ height: 0, opacity: 0 }}
+                transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
+                className="overflow-hidden"
+              >
+                <div className="space-y-4 pt-2">
+                  {remainingFeatures.length > 0 && <FeatureList features={remainingFeatures} />}
+
+                  <div className="border-t border-white/10 pt-4">
+                    <h4 className="mb-1.5 font-mono text-[11px] uppercase tracking-[0.18em] text-cinematic-subtle">
+                      Problem
+                    </h4>
+                    <p className="text-sm leading-relaxed text-cinematic-muted">
+                      {project.problem}
+                    </p>
+                  </div>
+
+                  <div>
+                    <h4 className="mb-1.5 font-mono text-[11px] uppercase tracking-[0.18em] text-cinematic-subtle">
+                      Approach
+                    </h4>
+                    <p className="text-sm leading-relaxed text-cinematic-muted">
+                      {project.solution}
+                    </p>
+                  </div>
+                </div>
+              </motion.div>
+            )}
+          </AnimatePresence>
+
+          <div className="mt-auto flex flex-wrap items-center gap-2.5 pt-6">
+            {project.liveUrl && (
+              <a
+                href={project.liveUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`${project.title} live site (opens in a new tab)`}
+                className={cn(
+                  linkClass,
+                  'border-cinematic-orange bg-cinematic-orange font-semibold text-cinematic-bg hover:border-cinematic-orange-soft hover:bg-cinematic-orange-soft',
+                )}
+              >
+                Live site
+                <ArrowUpRight size={16} aria-hidden="true" />
+              </a>
+            )}
+
+            {project.githubUrl && (
+              <a
+                href={project.githubUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`${project.title} source on GitHub (opens in a new tab)`}
+                className={cn(
+                  linkClass,
+                  'border-white/25 text-cinematic-text hover:border-white/60 hover:bg-white/5',
+                )}
+              >
+                <Github size={16} aria-hidden="true" />
+                GitHub
+              </a>
+            )}
+
+            <button
+              type="button"
+              onClick={() => setExpanded((open) => !open)}
+              aria-expanded={expanded}
+              aria-controls={expanded ? detailId : undefined}
+              className="ml-auto inline-flex min-h-[44px] items-center gap-1.5 px-1 font-mono text-xs uppercase tracking-[0.14em] text-cinematic-muted transition-colors duration-200 hover:text-white"
+            >
+              {expanded ? 'Less detail' : 'More detail'}
+              <ChevronDown
+                size={14}
+                className={cn(
+                  'transition-transform duration-300 ease-out-quart',
+                  expanded && 'rotate-180',
+                )}
+                aria-hidden="true"
+              />
+            </button>
+          </div>
+        </div>
+      </article>
 
       <MediaLightbox
         items={lightboxItems}
         initialIndex={0}
         open={lightboxOpen}
         onClose={() => setLightboxOpen(false)}
+        label={`${project.title} media`}
       />
     </>
   );

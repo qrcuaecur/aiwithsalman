@@ -3,31 +3,36 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import Image from 'next/image';
 import { Maximize2, Pause, Play } from 'lucide-react';
-import type { ProjectPreview } from '@/data/projects';
+import type { Project } from '@/data/projects';
 import { usePrefersReducedMotion } from '@/hooks/usePrefersReducedMotion';
 import { cn } from '@/lib/utils';
 
 interface ProjectDemoViewportProps {
-  preview: ProjectPreview;
-  title: string;
-  liveUrl: string;
+  project: Project;
   priority?: boolean;
   onExpand?: () => void;
   className?: string;
 }
 
-function hostnameFromUrl(url: string) {
+/** Address shown in the frame bar: the live host, or the repository path. */
+function frameAddress(project: Project) {
+  const url = project.liveUrl ?? project.githubUrl;
+  if (!url) return project.title;
+
   try {
-    return new URL(url).hostname.replace(/^www\./, '');
+    const parsed = new URL(url);
+    const host = parsed.hostname.replace(/^www\./, '');
+    return project.liveUrl ? host : `${host}${parsed.pathname.replace(/\/$/, '')}`;
   } catch {
     return url;
   }
 }
 
+const controlClass =
+  'inline-flex min-h-[44px] items-center gap-2 rounded-full border border-white/20 bg-cinematic-bg/90 px-4 font-mono text-[11px] uppercase tracking-[0.14em] text-white transition-colors duration-200 hover:border-white/50';
+
 export function ProjectDemoViewport({
-  preview,
-  title,
-  liveUrl,
+  project,
   priority = false,
   onExpand,
   className,
@@ -36,22 +41,24 @@ export function ProjectDemoViewport({
   const videoRef = useRef<HTMLVideoElement>(null);
   const [playing, setPlaying] = useState(false);
   const [videoReady, setVideoReady] = useState(false);
-  const [isTouch, setIsTouch] = useState(false);
-  const hasVideo = Boolean(preview.video);
+  const [canHover, setCanHover] = useState(false);
+
+  const { preview, outline, title } = project;
+  const hasVideo = Boolean(preview?.video);
 
   useEffect(() => {
-    setIsTouch(window.matchMedia('(hover: none)').matches);
+    setCanHover(window.matchMedia('(hover: hover)').matches);
   }, []);
 
   const startPlay = useCallback(async () => {
-    if (prefersReducedMotion || !videoRef.current || !hasVideo) return;
+    if (!videoRef.current || !hasVideo) return;
     try {
       await videoRef.current.play();
       setPlaying(true);
     } catch {
-      // autoplay blocked
+      // Playback was blocked; the poster stays visible.
     }
-  }, [prefersReducedMotion, hasVideo]);
+  }, [hasVideo]);
 
   const stopPlay = useCallback(() => {
     if (!videoRef.current) return;
@@ -60,26 +67,9 @@ export function ProjectDemoViewport({
     setPlaying(false);
   }, []);
 
-  const togglePlay = useCallback(() => {
-    if (playing) stopPlay();
-    else startPlay();
-  }, [playing, startPlay, stopPlay]);
-
-  const handleMouseEnter = () => {
-    if (!isTouch && !prefersReducedMotion) startPlay();
-  };
-
-  const handleMouseLeave = () => {
-    if (!isTouch && !prefersReducedMotion) stopPlay();
-  };
-
-  const handleTap = () => {
-    if (prefersReducedMotion || !hasVideo) return;
-    togglePlay();
-  };
-
-  const showVideo = hasVideo && videoReady && playing && !prefersReducedMotion;
-  const hostname = hostnameFromUrl(liveUrl);
+  // Hover preview is a mouse convenience only; the Play button covers keyboard and touch.
+  const hoverPlays = canHover && !prefersReducedMotion && hasVideo;
+  const showVideo = hasVideo && videoReady && playing;
 
   return (
     <div className={cn('browser-frame', className)}>
@@ -89,118 +79,104 @@ export function ProjectDemoViewport({
           <span />
           <span />
         </div>
-        <div className="browser-frame-url">{hostname}</div>
+        <div className="browser-frame-url">{frameAddress(project)}</div>
       </div>
 
-      <div
-        className="group relative aspect-video w-full overflow-hidden bg-cinematic-elevated cursor-pointer"
-        onMouseEnter={handleMouseEnter}
-        onMouseLeave={handleMouseLeave}
-        onClick={handleTap}
-        role="button"
-        tabIndex={0}
-        aria-label={`${title} demo — ${playing ? 'pause' : 'hover or tap to play'}`}
-        onKeyDown={(e) => {
-          if (e.key === 'Enter' || e.key === ' ') {
-            e.preventDefault();
-            handleTap();
-          }
-        }}
-      >
-        <Image
-          src={preview.poster}
-          alt={`${title} preview`}
-          fill
-          priority={priority}
-          loading={priority ? undefined : 'lazy'}
-          sizes="(max-width: 768px) 100vw, 50vw"
-          className={cn(
-            'object-cover object-top transition-opacity duration-500',
-            showVideo ? 'opacity-0' : 'opacity-100',
-          )}
-        />
-
-        {hasVideo && !prefersReducedMotion && (
-          <video
-            ref={videoRef}
-            src={preview.video}
-            muted
-            loop
-            playsInline
-            preload={priority ? 'metadata' : 'none'}
-            onLoadedData={() => setVideoReady(true)}
+      {preview ? (
+        <div
+          className="group/viewport relative aspect-video w-full overflow-hidden bg-cinematic-elevated"
+          onMouseEnter={hoverPlays ? startPlay : undefined}
+          onMouseLeave={hoverPlays ? stopPlay : undefined}
+        >
+          <Image
+            src={preview.poster}
+            alt={`${title} screenshot`}
+            fill
+            priority={priority}
+            sizes="(max-width: 768px) 100vw, (max-width: 1280px) 50vw, 600px"
             className={cn(
-              'absolute inset-0 h-full w-full object-cover object-top transition-opacity duration-500',
-              showVideo ? 'opacity-100' : 'opacity-0',
+              'object-cover object-top transition-opacity duration-500',
+              showVideo ? 'opacity-0' : 'opacity-100',
             )}
-            aria-hidden="true"
           />
-        )}
 
-        <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-cinematic-bg/50 via-transparent to-transparent" />
-
-        {/* Subtle play glyph — visible on hover when idle */}
-        {hasVideo && !prefersReducedMotion && !playing && (
-          <div className="pointer-events-none absolute inset-0 flex items-center justify-center opacity-0 transition-opacity duration-300 group-hover:opacity-100">
-            <div className="flex h-12 w-12 items-center justify-center rounded-full border border-white/20 bg-cinematic-bg/60 backdrop-blur-sm">
-              <Play size={18} className="ml-0.5 text-white" aria-hidden="true" />
-            </div>
-          </div>
-        )}
-
-        {/* Controls — hover/tap only */}
-        {hasVideo && !prefersReducedMotion && (
-          <div className="absolute bottom-3 left-3 right-3 flex items-center justify-between gap-2 opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-focus-within:opacity-100">
-            <button
-              type="button"
-              onClick={(e) => {
-                e.stopPropagation();
-                togglePlay();
-              }}
-              aria-label={playing ? 'Pause demo' : 'Play demo'}
-              className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-cinematic-bg/80 px-3 py-1.5 font-mono text-[10px] uppercase tracking-[0.15em] text-white backdrop-blur-sm transition-colors duration-200 hover:border-cinematic-orange/40 cursor-pointer"
-            >
-              {playing ? (
-                <Pause size={12} aria-hidden="true" />
-              ) : (
-                <Play size={12} aria-hidden="true" />
+          {hasVideo && (
+            <video
+              ref={videoRef}
+              src={preview.video}
+              muted
+              loop
+              playsInline
+              preload="none"
+              onLoadedData={() => setVideoReady(true)}
+              className={cn(
+                'absolute inset-0 h-full w-full object-cover object-top transition-opacity duration-500',
+                showVideo ? 'opacity-100' : 'opacity-0',
               )}
-              {playing ? 'Pause' : 'Play'}
-            </button>
+              aria-hidden="true"
+              tabIndex={-1}
+            />
+          )}
+
+          <div
+            className={cn(
+              'absolute inset-x-3 bottom-3 flex items-center justify-between gap-2 transition-opacity duration-300',
+              // Always visible on touch screens; revealed on hover or keyboard focus elsewhere.
+              'opacity-100 [@media(hover:hover)]:opacity-0 [@media(hover:hover)]:group-hover/viewport:opacity-100 [@media(hover:hover)]:group-focus-within/viewport:opacity-100',
+            )}
+          >
+            {hasVideo ? (
+              <button
+                type="button"
+                onClick={playing ? stopPlay : startPlay}
+                aria-label={playing ? `Pause ${title} walkthrough` : `Play ${title} walkthrough`}
+                className={controlClass}
+              >
+                {playing ? (
+                  <Pause size={14} aria-hidden="true" />
+                ) : (
+                  <Play size={14} aria-hidden="true" />
+                )}
+                {playing ? 'Pause' : 'Play'}
+              </button>
+            ) : (
+              <span />
+            )}
 
             {onExpand && (
               <button
                 type="button"
-                onClick={(e) => {
-                  e.stopPropagation();
-                  onExpand();
-                }}
-                aria-label="Expand demo fullscreen"
-                className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-cinematic-bg/80 px-3 py-1.5 font-mono text-[10px] uppercase tracking-[0.15em] text-white backdrop-blur-sm transition-colors duration-200 hover:border-cinematic-orange/40 cursor-pointer"
+                onClick={onExpand}
+                aria-label={`Open ${title} media viewer`}
+                className={controlClass}
               >
-                <Maximize2 size={12} aria-hidden="true" />
+                <Maximize2 size={14} aria-hidden="true" />
                 Expand
               </button>
             )}
           </div>
-        )}
-
-        {/* Mobile: always show expand when playing */}
-        {isTouch && onExpand && playing && (
-          <button
-            type="button"
-            onClick={(e) => {
-              e.stopPropagation();
-              onExpand();
-            }}
-            aria-label="Expand demo fullscreen"
-            className="absolute bottom-3 right-3 inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-cinematic-bg/80 px-3 py-2 font-mono text-[10px] uppercase tracking-[0.15em] text-white backdrop-blur-sm cursor-pointer"
-          >
-            <Maximize2 size={12} aria-hidden="true" />
-            Expand
-          </button>
-        )}
-      </div>
+        </div>
+      ) : (
+        <div className="flex aspect-video w-full flex-col justify-center overflow-hidden bg-cinematic-elevated px-5 py-4 sm:px-7">
+          {outline && (
+            <>
+              <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-cinematic-subtle">
+                {outline.heading}
+              </p>
+              <ul className="mt-3 grid gap-x-6 gap-y-1.5 font-mono text-xs text-cinematic-muted sm:grid-cols-2 sm:text-[13px]">
+                {outline.items.map((item, index) => (
+                  <li key={item} className="flex gap-2.5">
+                    <span className="text-cinematic-orange" aria-hidden="true">
+                      {String(index + 1).padStart(2, '0')}
+                    </span>
+                    {item}
+                  </li>
+                ))}
+              </ul>
+            </>
+          )}
+        </div>
+      )}
     </div>
   );
 }

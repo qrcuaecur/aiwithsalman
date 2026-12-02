@@ -1,15 +1,13 @@
 'use client';
 
 import { useEffect, useMemo, useState } from 'react';
-import { Github, ExternalLink } from 'lucide-react';
+import { ArrowUpRight, Github } from 'lucide-react';
 import { profile } from '@/data/profile';
 import { SectionHeading } from '@/components/ui/SectionHeading';
-import { GlassCard } from '@/components/ui/GlassCard';
-import { MagneticButton } from '@/components/ui/MagneticButton';
-import { motion } from 'motion/react';
-import { usePrefersReducedMotion } from '@/hooks/usePrefersReducedMotion';
+import { Button } from '@/components/ui/Button';
+import { Reveal } from '@/components/ui/Reveal';
 
-const GITHUB_USERNAME = 'salmanjoyiaa';
+const GITHUB_USERNAME = profile.githubHandle;
 const CONTRIBUTIONS_API = `https://github-contributions-api.jogruber.de/v4/${GITHUB_USERNAME}`;
 
 interface ContributionDay {
@@ -24,11 +22,11 @@ interface ContributionsResponse {
 }
 
 const levelColors = [
-  'bg-white/[0.04]',
-  'bg-cinematic-orange/20',
-  'bg-cinematic-orange/35',
-  'bg-cinematic-orange/55',
-  'bg-cinematic-orange/80',
+  'bg-white/[0.06]',
+  'bg-cinematic-orange/25',
+  'bg-cinematic-orange/45',
+  'bg-cinematic-orange/70',
+  'bg-cinematic-orange',
 ];
 
 function buildWeekGrid(contributions: ContributionDay[]) {
@@ -65,10 +63,11 @@ function ContributionHeatmap({ contributions }: { contributions: ContributionDay
 
   return (
     <div
-      className="flex gap-[3px] overflow-x-auto pb-2 scrollbar-none"
+      className="flex gap-[3px] overflow-x-auto pb-2"
       style={{ scrollbarWidth: 'none' }}
       role="img"
-      aria-label="GitHub contribution activity heatmap for the last year"
+      aria-label="GitHub contribution activity heatmap for the last twelve months"
+      tabIndex={0}
     >
       {weeks.map((week, weekIndex) => (
         <div key={weekIndex} className="flex flex-col gap-[3px]">
@@ -118,7 +117,6 @@ function getLastYearContributions(contributions: ContributionDay[]) {
 }
 
 export function GitHubSection() {
-  const prefersReducedMotion = usePrefersReducedMotion();
   const [contributions, setContributions] = useState<ContributionDay[] | null>(null);
   const [totalContributions, setTotalContributions] = useState<number | null>(null);
   const [loadFailed, setLoadFailed] = useState(false);
@@ -160,76 +158,68 @@ export function GitHubSection() {
   }, []);
 
   return (
-    <section id="github" className="section-surface py-16 sm:py-24 lg:py-32">
+    <section id="github" aria-labelledby="github-heading" className="section-surface section-pad">
       <div className="section-container">
         <SectionHeading
-          label="Open Source"
-          title="GitHub presence"
-          subtitle="Explore my code, experiments, and open-source contributions."
+          id="github-heading"
+          label="GitHub"
+          title="Code in the open"
+          subtitle="The projects on this page link to their public repositories. This is where the code lives."
         />
 
-        <motion.div
-          initial={prefersReducedMotion ? false : { opacity: 0, y: 24 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.7 }}
-        >
-          <GlassCard className="overflow-hidden">
-            <div className="grid lg:grid-cols-2">
-              <div className="border-b border-white/8 p-5 sm:p-8 lg:border-b-0 lg:border-r overflow-hidden">
-                <div className="mb-4 flex items-center justify-between gap-3">
-                  <p className="section-label text-[10px] text-cinematic-muted">
-                    Contribution activity
-                  </p>
-                  {totalContributions !== null && (
-                    <p className="font-mono text-xs text-cinematic-muted">
-                      {totalContributions.toLocaleString()} in the last year
-                    </p>
-                  )}
-                </div>
-
-                {loading && <HeatmapSkeleton />}
-                {!loading && contributions && contributions.length > 0 && !loadFailed && (
-                  <ContributionHeatmap contributions={contributions} />
-                )}
-                {!loading && (loadFailed || !contributions?.length) && (
-                  <p className="text-sm text-cinematic-muted">
-                    Contribution data is temporarily unavailable. Visit the profile for the latest
-                    activity.
+        <Reveal className="card-surface overflow-hidden">
+          <div className="grid lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]">
+            <div className="min-w-0 border-b border-white/10 p-6 sm:p-8 lg:border-b-0 lg:border-r">
+              <div className="mb-5 flex flex-wrap items-center justify-between gap-x-4 gap-y-1">
+                <h3 className="font-mono text-xs uppercase tracking-[0.2em] text-cinematic-subtle">
+                  Contribution activity
+                </h3>
+                {totalContributions !== null && (
+                  <p className="font-mono text-xs text-cinematic-muted">
+                    {totalContributions.toLocaleString('en-US')} contributions, last 12 months
                   </p>
                 )}
               </div>
 
-              <div className="flex flex-col justify-center p-8">
-                <div className="mb-4 flex items-center gap-3">
-                  <div className="flex h-12 w-12 items-center justify-center rounded-xl border border-white/10 bg-white/5">
-                    <Github className="text-white" size={24} aria-hidden="true" />
-                  </div>
-                  <div>
-                    <p className="font-semibold text-white">{GITHUB_USERNAME}</p>
-                    <p className="text-sm text-cinematic-muted">GitHub Profile</p>
-                  </div>
-                </div>
-
-                <p className="mb-6 text-sm leading-relaxed text-cinematic-muted">
-                  AI automation projects, FastAPI backends, ML experiments, and workflow automation
-                  tools. Open to collaboration on intelligent systems and automation-driven products.
+              {loading && <HeatmapSkeleton />}
+              {!loading && contributions && contributions.length > 0 && !loadFailed && (
+                <ContributionHeatmap contributions={contributions} />
+              )}
+              {!loading && (loadFailed || !contributions?.length) && (
+                <p className="text-sm text-cinematic-muted">
+                  Contribution data could not be loaded right now. The profile on GitHub has the
+                  current activity.
                 </p>
-
-                <MagneticButton
-                  variant="primary"
-                  href={profile.github}
-                  external
-                  ariaLabel="Explore GitHub profile"
-                >
-                  <Github size={16} aria-hidden="true" />
-                  Explore my code
-                  <ExternalLink size={14} aria-hidden="true" />
-                </MagneticButton>
-              </div>
+              )}
             </div>
-          </GlassCard>
-        </motion.div>
+
+            <div className="flex flex-col justify-center p-6 sm:p-8">
+              <div className="flex items-center gap-3">
+                <Github className="text-white" size={28} strokeWidth={1.5} aria-hidden="true" />
+                <div>
+                  <p className="font-semibold text-white">@{GITHUB_USERNAME}</p>
+                  <p className="text-sm text-cinematic-muted">{profile.name.full} on GitHub</p>
+                </div>
+              </div>
+
+              <p className="mt-5 text-sm leading-relaxed text-cinematic-muted">
+                FastAPI backends, RAG and agent-evaluation projects, and the Next.js applications
+                shown above.
+              </p>
+
+              <Button
+                variant="primary"
+                href={profile.github}
+                external
+                ariaLabel="Explore GitHub profile (opens in a new tab)"
+                className="mt-7 self-start"
+              >
+                Explore GitHub
+                <ArrowUpRight size={18} aria-hidden="true" />
+              </Button>
+            </div>
+          </div>
+        </Reveal>
       </div>
     </section>
   );

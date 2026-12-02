@@ -18,13 +18,22 @@ interface MediaLightboxProps {
   initialIndex?: number;
   open: boolean;
   onClose: () => void;
+  /** Accessible name for the dialog. */
+  label?: string;
 }
 
-export function MediaLightbox({ items, initialIndex = 0, open, onClose }: MediaLightboxProps) {
+export function MediaLightbox({
+  items,
+  initialIndex = 0,
+  open,
+  onClose,
+  label = 'Media viewer',
+}: MediaLightboxProps) {
   const prefersReducedMotion = usePrefersReducedMotion();
   const [index, setIndex] = useState(initialIndex);
   const touchStartX = useRef(0);
   const touchEndX = useRef(0);
+  const closeRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
     if (open) setIndex(initialIndex);
@@ -39,12 +48,17 @@ export function MediaLightbox({ items, initialIndex = 0, open, onClose }: MediaL
       if (event.key === 'ArrowLeft') setIndex((i) => (i - 1 + items.length) % items.length);
     };
 
-    document.body.style.overflow = 'hidden';
+    // Move focus into the dialog and hand it back to the trigger on close.
+    const previouslyFocused = document.activeElement as HTMLElement | null;
+    closeRef.current?.focus();
+
+    document.documentElement.classList.add('scroll-locked');
     window.addEventListener('keydown', onKeyDown);
 
     return () => {
-      document.body.style.overflow = '';
+      document.documentElement.classList.remove('scroll-locked');
       window.removeEventListener('keydown', onKeyDown);
+      previouslyFocused?.focus({ preventScroll: true });
     };
   }, [open, items.length, onClose]);
 
@@ -84,16 +98,18 @@ export function MediaLightbox({ items, initialIndex = 0, open, onClose }: MediaL
           className="fixed inset-0 z-50 flex items-center justify-center bg-cinematic-bg/95 p-3 sm:p-4 backdrop-blur-md safe-bottom"
           role="dialog"
           aria-modal="true"
-          aria-label="Media lightbox"
+          aria-label={label}
+          data-lenis-prevent
           onClick={onClose}
           onTouchStart={handleTouchStart}
           onTouchEnd={handleTouchEnd}
         >
           {/* Close button - repositioned for mobile thumb reach */}
           <button
+            ref={closeRef}
             type="button"
             onClick={onClose}
-            aria-label="Close lightbox"
+            aria-label="Close media viewer"
             className="absolute right-3 top-3 sm:right-4 sm:top-4 z-10 rounded-full border border-white/15 bg-cinematic-elevated p-2.5 min-w-[44px] min-h-[44px] flex items-center justify-center text-white transition-colors duration-200 hover:border-cinematic-orange/40 cursor-pointer"
           >
             <X size={20} aria-hidden="true" />

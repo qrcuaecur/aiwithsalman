@@ -9,16 +9,15 @@ module.exports = {
     extend: {
       colors: {
         cinematic: {
-          bg: '#050609',
-          surface: '#0c0e15',
-          elevated: '#13161f',
+          bg: '#0B0B0F',
+          surface: '#101015',
+          elevated: '#18181E',
           border: 'rgba(255,255,255,0.08)',
-          orange: '#e87a3a',
-          'orange-soft': '#f4a261',
-          blue: '#4a7dff',
-          'blue-soft': '#6b9fff',
-          muted: '#8b93a7',
-          text: '#e8eaef',
+          orange: '#FF7A1A',
+          'orange-soft': '#FF9A4D',
+          muted: '#B8BAC5',
+          subtle: '#8E909C',
+          text: '#F8F8FA',
         },
       },
       fontFamily: {
@@ -32,29 +31,8 @@ module.exports = {
         30: '30',
         50: '50',
       },
-      backgroundImage: {
-        'hero-gradient':
-          'radial-gradient(ellipse 80% 60% at 70% 40%, rgba(232,122,58,0.18) 0%, transparent 60%), radial-gradient(ellipse 50% 50% at 10% 80%, rgba(74,125,255,0.12) 0%, transparent 50%)',
-        'grid-pattern':
-          'linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px)',
-      },
-      backgroundSize: {
-        grid: '48px 48px',
-      },
-      animation: {
-        float: 'float 8s ease-in-out infinite',
-        'light-sweep': 'lightSweep 6s ease-in-out infinite',
-      },
-      keyframes: {
-        float: {
-          '0%, 100%': { transform: 'translateY(0px)' },
-          '50%': { transform: 'translateY(-12px)' },
-        },
-        lightSweep: {
-          '0%, 100%': { transform: 'translateX(-120%) skewX(-12deg)', opacity: '0' },
-          '45%, 55%': { opacity: '0.35' },
-          '100%': { transform: 'translateX(220%) skewX(-12deg)', opacity: '0' },
-        },
+      transitionTimingFunction: {
+        'out-quart': 'cubic-bezier(0.22, 1, 0.36, 1)',
       },
     },
   },

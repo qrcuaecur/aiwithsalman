@@ -1,10 +1,10 @@
-export type ProjectStatus = 'Production' | 'Prototype' | 'Research' | 'Client Work';
-export type ProjectCategory =
-  | 'Automation'
-  | 'Backend'
-  | 'AI/ML'
-  | 'Full-Stack'
-  | 'Data Science';
+/**
+ * Project copy is written from each repository's README and dependency
+ * manifest. Only functionality that is implemented there is listed.
+ */
+
+export type ProjectStatus = 'Live' | 'Prototype' | 'Open source';
+export type ProjectCategory = 'AI Engineering' | 'Full-Stack';
 
 export interface ProjectPreviewClip {
   label: string;
@@ -13,8 +13,12 @@ export interface ProjectPreviewClip {
 }
 
 export interface ProjectPreview {
+  /** Screen recording, played on hover or tap. */
   video?: string;
+  /** Still screenshot shown by default. */
   poster: string;
+  /** Animated walkthrough (GIF) shown in the lightbox. */
+  animated?: string;
   clips?: ProjectPreviewClip[];
 }
 
@@ -25,105 +29,300 @@ export interface Project {
   problem: string;
   solution: string;
   techStack: string[];
+  /** Implemented functionality, verified against the repository. */
   features: string[];
-  impact: string;
   githubUrl?: string;
-  liveUrl: string;
-  preview: ProjectPreview;
+  liveUrl?: string;
+  /** Omitted when the repository has no real screenshot to show. */
+  preview?: ProjectPreview;
+  /** Shown in place of a screenshot when there is no preview. */
+  outline?: { heading: string; items: string[] };
   status: ProjectStatus;
   category: ProjectCategory;
-  featured?: boolean;
 }
 
-const demo = (slug: string) => ({
+const GITHUB = 'https://github.com/salmanjoyiaa';
+
+/** Assets recorded from the live site by scripts/capture-project-demos.mjs. */
+const capturedDemo = (slug: string, title: string, labels: [string, string, string]) => ({
   video: `/project-demos/${slug}/demo.webm`,
   poster: `/project-demos/${slug}/poster.png`,
-  clips: [
-    {
-      label: 'Hero',
-      src: `/project-demos/${slug}/clip-1.png`,
-      alt: `${slug} hero view`,
-    },
-    {
-      label: 'Features',
-      src: `/project-demos/${slug}/clip-2.png`,
-      alt: `${slug} features view`,
-    },
-    {
-      label: 'Detail',
-      src: `/project-demos/${slug}/clip-3.png`,
-      alt: `${slug} detail view`,
-    },
-  ],
+  clips: labels.map((label, index) => ({
+    label,
+    src: `/project-demos/${slug}/clip-${index + 1}.png`,
+    alt: `${title}: ${label.toLowerCase()} view`,
+  })),
 });
 
 export const projects: Project[] = [
   {
     id: 'urban-saudi',
-    title: 'UrbanSaudi Real Estate',
+    title: 'The Urban Real Estate',
     shortDescription:
-      'Production Saudi rental marketplace — verified listings, WhatsApp booking, agent dashboards, and bilingual EN/AR experience.',
+      'Saudi real estate marketplace with property listings, visit scheduling, WhatsApp contact, and role-based dashboards for agents and administrators.',
     problem:
       'Renters and agents relied on fragmented channels with no unified booking flow, trust signals, or role-based tooling.',
     solution:
-      'Built a full-stack marketplace on Next.js and Supabase with property catalog, maintenance requests, visit scheduling, and multi-role admin surfaces.',
-    techStack: ['Next.js', 'Supabase', 'Tailwind', 'TypeScript', 'Redis'],
-    features: [
-      'Verified rental listings with SAR pricing and amenity tags',
-      'WhatsApp lead capture and visit scheduling',
-      'Agent, seller, and maintenance role dashboards',
-      'Bilingual EN/AR with production custom domain',
+      'A Next.js App Router application on Supabase (Postgres, Auth, Storage, Realtime, and row-level security) with property, product, and maintenance marketplaces, a visit scheduler, and separate agent and admin dashboards.',
+    techStack: [
+      'Next.js',
+      'TypeScript',
+      'Supabase',
+      'Upstash Redis',
+      'Twilio WhatsApp',
+      'TanStack Query',
+      'Tailwind CSS',
+      'Playwright',
     ],
-    impact: 'Live production platform at theurbanrealestate.com with real Supabase-backed inventory',
+    features: [
+      'Property listings with filters and real-time visit slot availability',
+      'Contact on WhatsApp and Call actions that record anonymous contact events',
+      'Agent dashboard for property and product management with multi-image upload',
+      'Admin approval workflow, visit confirmations, and audit logging',
+      'Redis cache-aside layer and WhatsApp notifications through Twilio',
+    ],
     liveUrl: 'https://www.theurbanrealestate.com/',
-    githubUrl: 'https://github.com/salmanjoyiaa/TheUrbanRealEstateSaudi',
-    preview: demo('urban-saudi'),
-    status: 'Production',
+    githubUrl: `${GITHUB}/TheUrbanRealEstateSaudi`,
+    preview: capturedDemo('urban-saudi', 'The Urban Real Estate', [
+      'Hero',
+      'Listings',
+      'Features',
+    ]),
+    status: 'Live',
     category: 'Full-Stack',
-    featured: true,
   },
   {
-    id: 'dream-state-ai',
-    title: 'Dream State AI',
+    id: 'pryme-teams',
+    title: 'Pryme Teams',
     shortDescription:
-      'AI solutions agency site — automation, agents, dashboards, and RAG chatbots with a polished dark/gold marketing experience.',
+      'Marketing site and admin CRM for a customer-success staffing company, with validated lead intake and AI-assisted admin tools.',
     problem:
-      'Businesses needed a credible front door to explore AI automation services without opaque pricing or unclear capability scope.',
+      'A staffing business needs a public site that captures leads safely and an internal console to work them, without exposing data through public forms.',
     solution:
-      'Designed and shipped a high-conversion landing experience with service grid, animated hero, theme toggle, and signup funnel on Next.js.',
-    techStack: ['Next.js', 'Tailwind', 'TypeScript', 'Lucide'],
-    features: [
-      'Animated AI hero with glassmorphism accents',
-      '8-service capability grid (automation, agents, RAG, dashboards)',
-      'Light/dark theme toggle with smooth transitions',
-      'Lead capture and project showcase routes',
+      'Next.js App Router pages for the public site and an authenticated admin console on Supabase. Public writes go only through a rate-limited RPC, and admin access is enforced by row-level security.',
+    techStack: [
+      'Next.js',
+      'React',
+      'TypeScript',
+      'Tailwind CSS',
+      'Supabase',
+      'Groq',
+      'Vitest',
+      'Playwright',
     ],
-    impact: 'Professional AI agency presence driving inbound leads for automation engagements',
-    liveUrl: 'https://dshelpline.vercel.app/',
-    preview: demo('dream-state-ai'),
-    status: 'Production',
-    category: 'AI/ML',
-    featured: true,
+    features: [
+      'Lead intake form with Zod validation, a honeypot, and a rate-limited RPC',
+      'Admin CRM for leads, companies, talent, jobs, placements, tasks, and finance',
+      'Supabase Auth with an admin allowlist enforced by row-level security',
+      'Groq-backed helpers for lead insight, job descriptions, and talent bios',
+      'Security headers in the Next.js config, with Vitest and Playwright tests',
+    ],
+    liveUrl: 'https://prymeteams.com/',
+    githubUrl: `${GITHUB}/prymeteams`,
+    preview: capturedDemo('pryme-teams', 'Pryme Teams', ['Hero', 'Services', 'Detail']),
+    status: 'Live',
+    category: 'Full-Stack',
+  },
+  {
+    id: 'agent-evals',
+    title: 'Agent Evals Benchmark Lab',
+    shortDescription:
+      'Benchmark framework for evaluating AI agents: task definitions, agent runs, deterministic graders, and a dashboard for inspecting each result.',
+    problem:
+      'Agent demos are hard to compare without a repeatable way to check output structure, business constraints, and the action the agent chose.',
+    solution:
+      'A FastAPI service that defines tasks with an expected output schema and grading rules, runs an agent attempt, grades it with deterministic verifiers, stores the run, and serves a React dashboard.',
+    techStack: [
+      'Python',
+      'FastAPI',
+      'Pydantic',
+      'SQLAlchemy',
+      'React',
+      'TypeScript',
+      'Docker',
+      'Pytest',
+      'GitHub Actions',
+    ],
+    features: [
+      'Task registry with four sample workflow tasks and expected output schemas',
+      'Mock agent runner that needs no API key, with optional OpenAI and Groq runners',
+      'Graders for schema validation, exact match, field accuracy, constraints, and unit-style checks',
+      'Scores from 0 to 100 with the failed checks listed for every run',
+      'SQLite storage, Docker Compose, and Pytest coverage for graders and endpoints',
+    ],
+    githubUrl: `${GITHUB}/AgentEvals-Benchmarklab`,
+    preview: {
+      poster: '/github-demos/agent-evals-benchmarklab/demo-top.png',
+      clips: [
+        {
+          label: 'Overview',
+          src: '/github-demos/agent-evals-benchmarklab/demo-top.png',
+          alt: 'Agent Evals Benchmark Lab: overview and demo data',
+        },
+        {
+          label: 'Run and results',
+          src: '/github-demos/agent-evals-benchmarklab/demo-bottom.png',
+          alt: 'Agent Evals Benchmark Lab: run panel and results',
+        },
+      ],
+    },
+    status: 'Open source',
+    category: 'AI Engineering',
+  },
+  {
+    id: 'support-atlas',
+    title: 'Support Atlas',
+    shortDescription:
+      'RAG workspace for support teams: upload documents, ask a question, and get an answer together with the source chunks it came from.',
+    problem:
+      'Support answers drift when agents work from memory across scattered PDFs and policy notes, and answer quality is hard to review in one place.',
+    solution:
+      'A FastAPI application that chunks uploaded documents, indexes them in ChromaDB, retrieves the relevant chunks for each question, generates a grounded answer with Groq, and records feedback.',
+    techStack: [
+      'Python',
+      'FastAPI',
+      'ChromaDB',
+      'LangChain',
+      'Groq',
+      'Jinja2',
+      'Docker',
+      'Playwright',
+    ],
+    features: [
+      'PDF, text, and markdown upload with chunking and indexing in ChromaDB',
+      'Answers returned with the retrieved source chunks',
+      'Feedback capture with usage and source analytics',
+      'Searchable document library in a server-rendered dashboard',
+      'Dockerfile, API tests, and a Playwright flow that regenerates the screenshots',
+    ],
+    githubUrl: `${GITHUB}/Support-Atlas`,
+    preview: {
+      poster: '/github-demos/support-atlas/support-atlas-01-dashboard.png',
+      animated: '/github-demos/support-atlas/support-atlas-demo.gif',
+      clips: [
+        {
+          label: 'Dashboard',
+          src: '/github-demos/support-atlas/support-atlas-01-dashboard.png',
+          alt: 'Support Atlas: dashboard',
+        },
+        {
+          label: 'Upload',
+          src: '/github-demos/support-atlas/support-atlas-02-upload.png',
+          alt: 'Support Atlas: document upload state',
+        },
+        {
+          label: 'Answer',
+          src: '/github-demos/support-atlas/support-atlas-03-answer.png',
+          alt: 'Support Atlas: answer with source chunks',
+        },
+        {
+          label: 'Feedback',
+          src: '/github-demos/support-atlas/support-atlas-04-feedback.png',
+          alt: 'Support Atlas: feedback state',
+        },
+      ],
+    },
+    status: 'Open source',
+    category: 'AI Engineering',
+  },
+  {
+    id: 'ai-support-ops',
+    title: 'AI Support Ops Platform',
+    shortDescription:
+      'Human-in-the-loop support operations platform that triages tickets, retrieves knowledge-base articles, drafts replies, and escalates risky cases.',
+    problem:
+      'Support teams want AI help with triage and drafting, but an unreviewed reply on a refund, legal, or payment issue is a real risk.',
+    solution:
+      'A FastAPI backend with a React dashboard. Tickets are classified and matched to knowledge-base articles, replies are stored as drafts with citations, and escalation rules route risky tickets to a person.',
+    techStack: [
+      'Python',
+      'FastAPI',
+      'SQLAlchemy',
+      'ChromaDB',
+      'Groq',
+      'React',
+      'TypeScript',
+      'Tailwind CSS',
+      'Docker',
+      'GitHub Actions',
+    ],
+    features: [
+      'Ticket classification with category, priority, and sentiment on intake',
+      'Semantic retrieval of knowledge-base articles with source citations',
+      'Suggested replies stored as drafts; no endpoint sends customer messages',
+      'Escalation rules for refunds, legal or payment risk, and low confidence',
+      'Analytics dashboard, Pytest coverage, Docker Compose, and CI',
+    ],
+    githubUrl: `${GITHUB}/AI-Operational-Support-with-Dashboard`,
+    preview: {
+      poster: '/github-demos/ai-operational-support/poster.png',
+      animated: '/github-demos/ai-operational-support/demo.gif',
+    },
+    status: 'Open source',
+    category: 'AI Engineering',
+  },
+  {
+    id: 'constructiq',
+    title: 'ConstructIQ AgentOps',
+    shortDescription:
+      'Demo of an AI operations platform for construction that turns unstructured field notes into structured reports, material requests, and QA/QC issues, with human approval.',
+    problem:
+      'Site reports, material requests, and safety issues arrive as chat messages and voice notes, so they are slow to act on and easy to lose.',
+    solution:
+      'A Next.js application with independent agent workflows behind route handlers, a provider router across OpenAI, Gemini, and Groq, and a Supabase schema with row-level security and pgvector.',
+    techStack: [
+      'Next.js',
+      'TypeScript',
+      'Supabase',
+      'pgvector',
+      'Vercel AI SDK',
+      'Zod',
+      'Tailwind CSS',
+      'Vitest',
+    ],
+    features: [
+      'Seven workflow modules, each callable through POST /api/agents/[workflow]',
+      'Provider routing across OpenAI, Gemini, and Groq with a fallback order',
+      'Deterministic mock output, validated by Zod, when no provider key is set',
+      'Multi-tenant Supabase schema with row-level security and pgvector document search',
+      'Approval centre for reviewing AI-generated actions',
+    ],
+    githubUrl: `${GITHUB}/ConstructIQ-AgentOps`,
+    outline: {
+      heading: 'Workflow modules',
+      items: [
+        'AI site reporting assistant',
+        'Material request automation',
+        'QA/QC issue detection',
+        'Equipment rental management',
+        'AI client communication',
+        'RAG document assistant',
+        'Human-in-the-loop approval centre',
+      ],
+    },
+    status: 'Open source',
+    category: 'AI Engineering',
   },
   {
     id: 'phoenix-os',
     title: 'Phoenix OS',
     shortDescription:
-      'Clinic operating system for veterinary practices — unified scheduling, patient flow, inventory, and revenue KPIs.',
+      'Clinic operating system for veterinary practices covering appointments, consultations, prescriptions, inventory, and invoicing.',
     problem:
       'Vet clinics juggled disconnected tools for scheduling, records, and inventory with no single operational view.',
     solution:
-      'Built a vertical SaaS landing and workspace demo showing role-based dashboards, 7-step patient workflow, and clinic-type positioning.',
-    techStack: ['Next.js', 'Tailwind', 'TypeScript', 'Geist'],
+      'A multi-tenant Next.js application on Supabase with role-based workspaces for clinic admins, doctors, and reception, and tenant isolation through Postgres row-level security.',
+    techStack: ['Next.js', 'React', 'TypeScript', 'Tailwind CSS', 'Supabase', 'Resend', 'Playwright'],
     features: [
-      'Long-scroll SaaS landing with dashboard previews',
-      'Doctor vs reception role-based UI mockups',
-      '7-step workflow strip (arrival → invoice)',
-      'Early-access request funnel',
+      'Admin, doctor, and receptionist dashboards',
+      'Appointment scheduler, walk-in queue, and public booking through a rate-limited RPC',
+      'Inventory tracking and invoicing with PDF receipts',
+      'Email notifications for appointments and invoices through Resend',
+      'Playwright end-to-end suite that walks each role and captures screenshots',
     ],
-    impact: 'Clear vertical positioning for vet clinic OS with demo-ready product surfaces',
     liveUrl: 'https://vetflow-psi.vercel.app/',
-    preview: demo('phoenix-os'),
+    githubUrl: `${GITHUB}/vetflow`,
+    preview: capturedDemo('phoenix-os', 'Phoenix OS', ['Hero', 'Product', 'Workflow']),
     status: 'Prototype',
     category: 'Full-Stack',
   },
@@ -131,66 +330,121 @@ export const projects: Project[] = [
     id: 'vibe-guard',
     title: 'Vibe Guard Security Ops',
     shortDescription:
-      'UK security operations platform — SIA compliance, shift calendar, officer management, and live ops dashboard.',
+      'Security operations platform prototype for UK security firms, with officer management, a shift calendar, and SIA compliance tracking.',
     problem:
       'Security operators managed guards across spreadsheets with no real-time compliance visibility or shift coordination.',
     solution:
-      'Shipped a shadcn/Radix SaaS prototype with embedded ops dashboard, product tour tabs, and UK-specific compliance cards.',
-    techStack: ['Next.js', 'Tailwind', 'shadcn/ui', 'Radix', 'Framer Motion'],
-    features: [
-      'Live ops dashboard mockup (officers, SIA expiry, site coverage)',
-      'Interactive product tour (Branch Control, Shift Calendar, Pipeline)',
-      'SIA compliance and GDPR trust signals',
-      'Book-demo conversion funnel',
+      'A Next.js prototype with an embedded operations dashboard, product tour tabs, and UK-specific compliance cards.',
+    techStack: [
+      'Next.js',
+      'TypeScript',
+      'Tailwind CSS',
+      'shadcn/ui',
+      'Supabase',
+      'TanStack Query',
+      'Playwright',
     ],
-    impact: 'Investor-ready security ops prototype replacing spreadsheet workflows',
+    features: [
+      'Operations dashboard view for officers, SIA expiry, and site coverage',
+      'Interactive product tour (Branch Control, Shift Calendar, Pipeline)',
+      'SIA compliance and GDPR information cards',
+      'Book-a-demo flow',
+    ],
     liveUrl: 'https://securityorganiztionsprototype.vercel.app/',
-    preview: demo('vibe-guard'),
+    githubUrl: `${GITHUB}/securityorganiztionsprototype`,
+    preview: capturedDemo('vibe-guard', 'Vibe Guard Security Ops', [
+      'Hero',
+      'Dashboard',
+      'Features',
+    ]),
     status: 'Prototype',
-    category: 'Automation',
+    category: 'Full-Stack',
   },
   {
     id: 'sheriff-security',
     title: 'Sheriff Security',
     shortDescription:
-      'Enterprise security services site for Pakistan with AI consultant "Aisha" — voice and text chat for quotes and booking.',
+      'Security company website with an AI assistant for enquiries, plus a management platform for branches, guards, attendance, inventory, and invoices.',
     problem:
-      'Security clients needed 24/7 quote access and instant service discovery outside business hours.',
+      'Security clients needed quote access and service discovery outside business hours, and operations were spread across branches.',
     solution:
-      'Built a bold red/gold brand site with persistent AI concierge — mic-driven voice chat and floating text assistant for lead capture.',
-    techStack: ['Next.js', 'Tailwind', 'AI Voice', 'Lucide', 'TypeScript'],
-    features: [
-      'Animated hero with Elite Security shield badge',
-      'AI consultant "Aisha" voice + text chat UI',
-      'Enterprise client logo strip (KFC, Khaadi, etc.)',
-      'Get-a-quote and call-now conversion paths',
+      'A Next.js site with a voice and text assistant for lead capture, and a Supabase-backed dashboard with super-admin and branch-admin roles.',
+    techStack: [
+      'Next.js',
+      'TypeScript',
+      'Tailwind CSS',
+      'shadcn/ui',
+      'Supabase',
+      'Groq',
+      'React Hook Form',
+      'Zod',
     ],
-    impact: 'Standout AI-powered security brand with 24/7 automated lead qualification',
+    features: [
+      'AI assistant "Aisha" with voice and text chat on the public site',
+      'Guard roster, place assignments, and shift management',
+      'Daily attendance tracking and reports',
+      'Inventory and client invoicing modules',
+      'Super-admin and branch-admin roles with row-level security policies',
+    ],
     liveUrl: 'https://sheriffsecuritywithai.vercel.app/',
-    preview: demo('sheriff-security'),
-    status: 'Production',
-    category: 'AI/ML',
+    githubUrl: `${GITHUB}/sheriffsecuritywithai`,
+    preview: capturedDemo('sheriff-security', 'Sheriff Security', ['Hero', 'AI Chat', 'Services']),
+    status: 'Live',
+    category: 'Full-Stack',
   },
   {
     id: 'iskan-homes',
     title: 'ISKAN Homes',
     shortDescription:
-      'Precision-built small living and RTM residences — editorial architecture site with inventory, quote flow, and concierge chat.',
+      'Marketing and operations platform for a manufactured-homes brand, with collections, inventory, a quote flow, and concierge chat.',
     problem:
       'Manufactured-home buyers lacked a premium digital experience showing factory quality, timelines, and available inventory.',
     solution:
-      'Crafted an ivory/charcoal editorial site with full-bleed hero photography, collection splits, featured inventory cards, and quote funnel.',
-    techStack: ['Next.js', 'Tailwind', 'Manrope', 'Cormorant Garamond', 'Radix'],
+      'An editorial Next.js site on Supabase with full-bleed photography, collection splits, featured inventory cards, and a quote funnel.',
+    techStack: [
+      'Next.js',
+      'TypeScript',
+      'Tailwind CSS',
+      'Supabase',
+      'Radix UI',
+      'Framer Motion',
+      'Playwright',
+    ],
     features: [
       'Editorial architectural hero with serif headline',
-      'Small Living / RTM collection split with pricing context',
-      'Featured inventory cards (Avalon, Avondale, Denver)',
-      'Concierge chat FAB and book-a-visit flow',
+      'Small Living and RTM collection split with pricing context',
+      'Featured inventory cards',
+      'Concierge chat button and book-a-visit flow',
     ],
-    impact: 'Premium manufactured-housing brand positioning with commerce-ready lead capture',
     liveUrl: 'https://iskanhome.vercel.app/',
-    preview: demo('iskan-homes'),
-    status: 'Production',
+    githubUrl: `${GITHUB}/iskanhome`,
+    preview: capturedDemo('iskan-homes', 'ISKAN Homes', ['Hero', 'Collections', 'Inventory']),
+    status: 'Live',
+    category: 'Full-Stack',
+  },
+  {
+    id: 'dream-state-ai',
+    title: 'Dream State AI',
+    shortDescription:
+      'AI solutions agency site presenting automation, agent, dashboard, and RAG chatbot services, with a service dispatch dashboard behind sign-in.',
+    problem:
+      'Businesses needed a credible front door to explore AI automation services without unclear capability scope.',
+    solution:
+      'A Next.js landing experience with a service grid, animated hero, theme toggle, and signup funnel, backed by Supabase for the authenticated dashboard.',
+    techStack: ['Next.js', 'TypeScript', 'Tailwind CSS', 'Supabase', 'Radix UI', 'Recharts'],
+    features: [
+      'Service capability grid covering automation, agents, RAG, and dashboards',
+      'Light and dark theme toggle',
+      'Lead capture and project showcase routes',
+      'Multi-tenant dashboard for requests, providers, and analytics with row-level security',
+    ],
+    liveUrl: 'https://dshelpline.vercel.app/',
+    githubUrl: `${GITHUB}/dshelpline`,
+    preview: capturedDemo('dream-state-ai', 'Dream State AI', ['Hero', 'Services', 'Features']),
+    status: 'Live',
     category: 'Full-Stack',
   },
 ];
+
+/** Projects shown before the "Show all projects" control is used. */
+export const INITIAL_PROJECT_COUNT = 6;
