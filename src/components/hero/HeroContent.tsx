@@ -51,7 +51,7 @@ export function HeroContent() {
           }}
           className="w-full sm:w-auto"
         >
-          View Projects
+          Explore Projects
           <ArrowRight
             size={18}
             aria-hidden="true"
@@ -62,11 +62,11 @@ export function HeroContent() {
           variant="secondary"
           href={profile.github}
           external
-          ariaLabel="Explore GitHub (opens in a new tab)"
+          ariaLabel="View GitHub (opens in a new tab)"
           className="w-full sm:w-auto"
         >
           <Github size={18} aria-hidden="true" />
-          Explore GitHub
+          View GitHub
         </Button>
       </div>
     </div>

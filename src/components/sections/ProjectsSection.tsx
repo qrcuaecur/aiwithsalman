@@ -1,36 +1,31 @@
 'use client';
 
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
 import { ChevronDown } from 'lucide-react';
-import { INITIAL_PROJECT_COUNT, projects } from '@/data/projects';
-import type { ProjectCategory } from '@/data/projects';
+import {
+  INITIAL_PROJECT_COUNT,
+  projectFilterOptions,
+  projects,
+  type ProjectFilterTag,
+} from '@/data/projects';
 import { SectionHeading } from '@/components/ui/SectionHeading';
 import { Reveal } from '@/components/ui/Reveal';
 import { ProjectShowcaseCard } from '@/components/projects/ProjectShowcaseCard';
 import { useLenisScroll } from '@/context/LenisContext';
 import { cn } from '@/lib/utils';
 
-type Filter = ProjectCategory | 'all';
-
-const categoryOrder: ProjectCategory[] = ['AI Engineering', 'Full-Stack'];
-const filters: { value: Filter; label: string }[] = [
-  { value: 'all', label: 'All' },
-  ...categoryOrder
-    .filter((category) => projects.some((project) => project.category === category))
-    .map((category) => ({ value: category, label: category })),
-];
+type Filter = ProjectFilterTag | 'all';
 
 export function ProjectsSection() {
   const [activeFilter, setActiveFilter] = useState<Filter>('all');
   const [showAll, setShowAll] = useState(false);
   const scrollTo = useLenisScroll();
 
-  const matching =
-    activeFilter === 'all'
-      ? projects
-      : projects.filter((project) => project.category === activeFilter);
+  const matching = useMemo(() => {
+    if (activeFilter === 'all') return projects;
+    return projects.filter((project) => project.filterTags.includes(activeFilter));
+  }, [activeFilter]);
 
-  // The "show all" control only applies to the unfiltered list.
   const canCollapse = activeFilter === 'all' && matching.length > INITIAL_PROJECT_COUNT;
   const visible = canCollapse && !showAll ? matching.slice(0, INITIAL_PROJECT_COUNT) : matching;
 
@@ -41,22 +36,25 @@ export function ProjectsSection() {
           id="projects-heading"
           label="Projects"
           title="Selected work"
-          subtitle="Live products and open-source builds. Each card lists what is implemented, the stack, and where to find the code."
+          subtitle="Live products, prototypes, and open-source builds. Platform badges reflect verified web, mobile, and desktop evidence — not aspirational roadmaps."
         />
 
         <div
           className="mobile-scroll-row -mx-1 mb-8 px-1 py-1 sm:mb-10 sm:flex-wrap"
           role="group"
-          aria-label="Filter projects by category"
+          aria-label="Filter projects by platform"
         >
-          {filters.map((filter) => {
+          {projectFilterOptions.map((filter) => {
             const isActive = activeFilter === filter.value;
 
             return (
               <button
                 key={filter.value}
                 type="button"
-                onClick={() => setActiveFilter(filter.value)}
+                onClick={() => {
+                  setActiveFilter(filter.value);
+                  setShowAll(false);
+                }}
                 aria-pressed={isActive}
                 className={cn(
                   'min-h-[44px] whitespace-nowrap rounded-full border px-5 font-mono text-xs uppercase tracking-[0.14em] transition-colors duration-200',
@@ -78,6 +76,12 @@ export function ProjectsSection() {
             </Reveal>
           ))}
         </ul>
+
+        {matching.length === 0 && (
+          <p className="mt-8 text-center text-sm text-cinematic-muted">
+            No projects match this filter yet.
+          </p>
+        )}
 
         {canCollapse && (
           <div className="mt-10 flex justify-center">

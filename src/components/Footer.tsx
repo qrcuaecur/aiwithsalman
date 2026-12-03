@@ -5,12 +5,12 @@ import { useLenisScroll } from '@/context/LenisContext';
 
 const footerLinks = [
   { href: '#about', label: 'About' },
+  { href: '#what-i-build', label: 'What I Build' },
   { href: '#expertise', label: 'Expertise' },
   { href: '#projects', label: 'Projects' },
-  { href: '#automation-lab', label: 'Automation Lab' },
-  { href: '#tech-stack', label: 'Tech Stack' },
-  { href: '#github', label: 'GitHub' },
   { href: '#services', label: 'Services' },
+  { href: '#experience', label: 'Experience' },
+  { href: '#automation-lab', label: 'Automation Lab' },
   { href: '#contact', label: 'Contact' },
 ] as const;
 

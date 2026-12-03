@@ -7,10 +7,11 @@ export const profile = {
     brand: 'Salman',
   },
   role: 'Full-Stack AI Engineer',
-  positioning: 'Full-Stack AI Engineer · Python Developer · Generative AI & Intelligent Automation',
+  positioning:
+    'Full-Stack AI Engineer | Web, Mobile & Desktop Applications | Python, FastAPI, Next.js, Electron | AI Agents, RAG & Workflow Automation',
   availability: 'Available for projects',
   subtitle:
-    'I build intelligent automation systems, scalable FastAPI backends, AI/ML workflows, and high-performance web experiences.',
+    'I build intelligent software across web, mobile, and desktop — from Python/FastAPI services and modern Next.js interfaces to RAG assistants, AI agents, Electron applications, and workflow automation.',
   email: 'salmanjoyiaa@gmail.com',
   github: 'https://github.com/salmanjoyiaa',
   githubHandle: 'salmanjoyiaa',
@@ -35,9 +36,8 @@ export const profile = {
   about: {
     headline: 'Engineering across the model, the API, and the interface.',
     paragraphs: [
-      'I am a full-stack AI engineer working across Python backends, generative AI, and modern web front ends. Most of my work sits where those meet: retrieval-augmented assistants, agent workflows, FastAPI services, and the Next.js interfaces people use to operate them.',
-      'On the automation side I design workflows with n8n and Make.com and connect them to APIs, databases, and language models, so repetitive operational work runs without manual hand-offs.',
-      'I am comfortable working day to day with Claude, Cursor, Codex, Vercel, and similar AI-assisted development tools — using them to move faster on implementation while keeping architecture, reviews, and production decisions intentional.',
+      'I am a full-stack AI engineer working across Python backends, generative AI, and modern product surfaces. Most of my work sits where those meet: retrieval-augmented assistants, agent workflows, FastAPI services, and the web, mobile, and desktop interfaces people use to operate them.',
+      'On the automation side I design workflow and business-process automations across APIs, databases, notifications, and AI services — connecting n8n, Make.com, and custom integrations so repetitive operational work runs without manual hand-offs.',
       'I prefer systems that can be checked: typed and validated APIs, automated tests, deterministic graders for agent output, and a human review step wherever an AI draft could reach a customer.',
     ],
     highlights: [
@@ -47,21 +47,61 @@ export const profile = {
           'RAG pipelines over uploaded documents, LLM applications with structured output validation, and agent workflows with explicit review gates.',
       },
       {
-        title: 'Backend and web',
+        title: 'Web, mobile, and desktop',
         description:
-          'FastAPI services with Pydantic models, Postgres and Supabase data layers, and React and Next.js dashboards built in TypeScript.',
+          'Next.js products and dashboards, Expo companions where a native client is needed, and Electron desktop packaging for offline or branch operations.',
       },
       {
-        title: 'AI-assisted development',
+        title: 'Open source & engineering practices',
         description:
-          'Comfortable with Claude, Cursor, Codex, Vercel, and related tools as part of a modern engineering workflow — not as a substitute for clear design and testing.',
+          'Architecture, tests, and deployment remain human-owned. AI coding tools speed exploration and implementation; reviews and production decisions stay intentional.',
       },
     ],
+    aiAssistedWorkflow: {
+      title: 'AI-assisted engineering workflow',
+      description:
+        'I use GitHub Copilot, Cursor, Claude, OpenAI Codex, Google Antigravity, Muse Code, and OpenCraw as assistants for exploration, implementation, debugging, and review — under developer-led verification and testing, not as a substitute for architecture or responsibility.',
+      tools: [
+        'GitHub Copilot',
+        'Cursor',
+        'Claude',
+        'OpenAI Codex',
+        'Google Antigravity',
+        'Muse Code',
+        'OpenCraw',
+      ],
+    },
   },
+  whatIBuild: [
+    {
+      id: 'web',
+      title: 'Web applications',
+      description:
+        'Full-stack Next.js products, role-based dashboards, and FastAPI-backed interfaces with typed APIs and secure data layers.',
+    },
+    {
+      id: 'mobile',
+      title: 'Mobile applications',
+      description:
+        'Mobile-first web experiences and Expo / React Native companions where a dedicated mobile client is required — claimed only when a real mobile build exists.',
+    },
+    {
+      id: 'desktop',
+      title: 'Desktop / Electron',
+      description:
+        'Electron applications with packaging and desktop UX for operational software that needs to run outside the browser.',
+    },
+    {
+      id: 'ai-automation',
+      title: 'AI agents & automation',
+      description:
+        'RAG assistants, agent workflows, evaluation harnesses, and workflow automations across APIs, databases, notifications, and AI services.',
+    },
+  ],
   contact: {
-    headline: 'Have a system that needs building?',
+    headline: "Let's work together",
     subtext:
-      'Available for generative AI applications, FastAPI backends, workflow automation, and full-stack web projects.',
+      'Available for generative AI applications, FastAPI backends, workflow automation, Electron desktop builds, and full-stack web or mobile product work.',
   },
 } as const;
 
