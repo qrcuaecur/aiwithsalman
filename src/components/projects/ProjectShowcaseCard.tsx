@@ -94,8 +94,6 @@ export function ProjectShowcaseCard({ project, priority = false }: ProjectShowca
 
         <div className="flex flex-1 flex-col px-5 pb-6 pt-2 sm:px-6">
           <p className="flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-[11px] uppercase tracking-[0.18em] text-cinematic-subtle">
-            <span>{project.category}</span>
-            <span aria-hidden="true">/</span>
             <span className="inline-flex items-center gap-1.5">
               <span
                 className={cn(
@@ -109,6 +107,20 @@ export function ProjectShowcaseCard({ project, priority = false }: ProjectShowca
           </p>
 
           <h3 className="mt-2 font-display text-2xl leading-tight text-white">{project.title}</h3>
+
+          <ul
+            className="mt-3 flex flex-wrap gap-1.5"
+            aria-label={`${project.title} platforms`}
+          >
+            {project.platforms.map((platform) => (
+              <li
+                key={platform}
+                className="rounded-full border border-white/15 px-2.5 py-0.5 font-mono text-[10px] uppercase tracking-[0.12em] text-cinematic-subtle"
+              >
+                {platform}
+              </li>
+            ))}
+          </ul>
 
           <p className="mt-3 text-sm leading-relaxed text-cinematic-muted">
             {project.shortDescription}
@@ -165,9 +177,9 @@ export function ProjectShowcaseCard({ project, priority = false }: ProjectShowca
           </AnimatePresence>
 
           <div className="mt-auto flex flex-wrap items-center gap-2.5 pt-6">
-            {project.liveUrl && (
+            {project.links.live && (
               <a
-                href={project.liveUrl}
+                href={project.links.live}
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label={`${project.title} live site (opens in a new tab)`}
@@ -181,9 +193,9 @@ export function ProjectShowcaseCard({ project, priority = false }: ProjectShowca
               </a>
             )}
 
-            {project.githubUrl && (
+            {project.links.repo && (
               <a
-                href={project.githubUrl}
+                href={project.links.repo}
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label={`${project.title} source on GitHub (opens in a new tab)`}
@@ -194,6 +206,22 @@ export function ProjectShowcaseCard({ project, priority = false }: ProjectShowca
               >
                 <Github size={16} aria-hidden="true" />
                 GitHub
+              </a>
+            )}
+
+            {project.links.mobileBuild && (
+              <a
+                href={project.links.mobileBuild}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`${project.title} mobile companion on GitHub (opens in a new tab)`}
+                className={cn(
+                  linkClass,
+                  'border-white/25 text-cinematic-text hover:border-white/60 hover:bg-white/5',
+                )}
+              >
+                Mobile repo
+                <ArrowUpRight size={16} aria-hidden="true" />
               </a>
             )}
 

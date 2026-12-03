@@ -10,7 +10,8 @@ const navLinks = [
   { href: '#about', label: 'About' },
   { href: '#expertise', label: 'Expertise' },
   { href: '#projects', label: 'Projects' },
-  { href: '#github', label: 'GitHub' },
+  { href: '#services', label: 'Services' },
+  { href: '#experience', label: 'Experience' },
   { href: '#contact', label: 'Contact' },
 ] as const;
 

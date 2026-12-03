@@ -25,9 +25,10 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 const SITE_URL = profile.siteUrl;
-const SITE_TITLE = 'Salman Joyia | Full-Stack AI Engineer and Python Developer';
+const SITE_TITLE =
+  'Salman Joyia | Full-Stack AI Engineer — Web, Mobile & Desktop | Python, FastAPI, Next.js, Electron';
 const SITE_DESCRIPTION =
-  'Portfolio of Salman Joyia (Muhammad Salman Iqbal), a Full-Stack AI Engineer and Python Developer building FastAPI backends, RAG applications, AI agents, workflow automation, and Next.js web apps.';
+  'Portfolio of Muhammad Salman Iqbal (Salman Joyia), a Full-Stack AI Engineer building AI-enabled web, mobile, and desktop applications — FastAPI services, Next.js products, Electron apps, RAG assistants, AI agents, and workflow automation.';
 const OG_IMAGE = '/images/og-image.png';
 
 export const metadata: Metadata = {
@@ -38,11 +39,14 @@ export const metadata: Metadata = {
     'Salman Joyia',
     'Muhammad Salman Iqbal',
     'Full-Stack AI Engineer',
-    'Python Developer',
-    'FastAPI Developer',
-    'Generative AI Engineer',
-    'Next.js Developer',
-    'AI Agents and RAG Applications',
+    'Python',
+    'FastAPI',
+    'Next.js',
+    'Electron',
+    'AI Agents',
+    'RAG',
+    'Automation',
+    'Web Mobile Desktop Applications',
   ],
   authors: [{ name: profile.name.full, url: SITE_URL }],
   creator: profile.name.full,
@@ -101,8 +105,7 @@ const jsonLd = {
       image: `${SITE_URL}${OG_IMAGE}`,
       email: `mailto:${profile.email}`,
       jobTitle: profile.role,
-      description:
-        'Full-Stack AI Engineer and Python Developer working on generative AI applications, FastAPI backends, workflow automation, and Next.js web apps.',
+      description: profile.subtitle,
       sameAs: [profile.github, profile.linkedin],
       knowsAbout: expertiseCategories.flatMap((category) => category.skills),
     },

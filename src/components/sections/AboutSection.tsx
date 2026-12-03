@@ -29,7 +29,7 @@ export function AboutSection() {
               ))}
             </div>
 
-            <div className="mt-12 grid gap-8 sm:grid-cols-2 sm:gap-10">
+            <div className="mt-12 grid gap-8 sm:grid-cols-2 sm:gap-10 lg:grid-cols-3">
               {profile.about.highlights.map((item, index) => (
                 <Reveal
                   key={item.title}
@@ -43,6 +43,22 @@ export function AboutSection() {
                 </Reveal>
               ))}
             </div>
+
+            <Reveal className="mt-12 border-t border-white/10 pt-6">
+              <h3 className="font-display text-xl text-white">
+                {profile.about.aiAssistedWorkflow.title}
+              </h3>
+              <p className="mt-3 text-sm leading-relaxed text-cinematic-muted sm:text-base">
+                {profile.about.aiAssistedWorkflow.description}
+              </p>
+              <ul className="mt-4 flex flex-wrap gap-2" aria-label="AI-assisted engineering tools">
+                {profile.about.aiAssistedWorkflow.tools.map((tool) => (
+                  <li key={tool} className="chip-mono">
+                    {tool}
+                  </li>
+                ))}
+              </ul>
+            </Reveal>
           </div>
 
           <Reveal as="aside" className="lg:sticky lg:top-28">

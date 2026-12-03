@@ -26,7 +26,7 @@ export function ContactSection() {
           <div className="mt-10 flex flex-col gap-3 sm:flex-row sm:justify-center">
             <Button variant="primary" href={`mailto:${profile.email}`}>
               <Mail size={18} aria-hidden="true" />
-              Email me
+              Let&apos;s Work Together
             </Button>
             <Button
               variant="secondary"

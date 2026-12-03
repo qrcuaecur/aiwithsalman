@@ -1,4 +1,4 @@
-import { Brain, Database, Layout, Server, Wrench } from 'lucide-react';
+import { Brain, Layout, Monitor, Server, Workflow } from 'lucide-react';
 import { expertiseCategories, type ExpertiseIcon } from '@/data/skills';
 import { SectionHeading } from '@/components/ui/SectionHeading';
 import { Reveal } from '@/components/ui/Reveal';
@@ -7,8 +7,8 @@ const iconMap: Record<ExpertiseIcon, typeof Brain> = {
   brain: Brain,
   server: Server,
   layout: Layout,
-  database: Database,
-  wrench: Wrench,
+  monitor: Monitor,
+  workflow: Workflow,
 };
 
 export function ExpertiseSection() {

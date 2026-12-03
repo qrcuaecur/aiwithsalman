@@ -1,4 +1,4 @@
-import { serviceAreas, serviceSteps } from '@/data/skills';
+import { serviceCards, serviceSteps } from '@/data/skills';
 import { SectionHeading } from '@/components/ui/SectionHeading';
 import { Reveal } from '@/components/ui/Reveal';
 
@@ -9,9 +9,43 @@ export function ServicesSection() {
         <SectionHeading
           id="services-heading"
           label="Services"
-          title="How I work"
-          subtitle="Four steps, from the first conversation to a system that is deployed and documented."
+          title="How I can help"
+          subtitle="Concrete delivery areas — who each is for, what ships, and which integrations are typical."
         />
+
+        <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          {serviceCards.map((card, index) => (
+            <Reveal
+              as="li"
+              key={card.id}
+              delay={index * 0.04}
+              className="card-surface flex h-full flex-col p-6"
+            >
+              <h3 className="font-display text-xl text-white">{card.title}</h3>
+              <p className="mt-3 text-sm leading-relaxed text-cinematic-muted">
+                <span className="font-medium text-cinematic-text">For: </span>
+                {card.forWho}
+              </p>
+              <p className="mt-2 text-sm leading-relaxed text-cinematic-muted">
+                <span className="font-medium text-cinematic-text">Delivers: </span>
+                {card.delivers}
+              </p>
+              <p className="mt-2 text-sm leading-relaxed text-cinematic-muted">
+                <span className="font-medium text-cinematic-text">Integrations: </span>
+                {card.integrations}
+              </p>
+            </Reveal>
+          ))}
+        </ul>
+
+        <div className="mt-20">
+          <SectionHeading
+            id="services-process-heading"
+            label="Process"
+            title="How I work"
+            subtitle="Four steps, from the first conversation to a system that is deployed and documented."
+          />
+        </div>
 
         <ol className="grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
           {serviceSteps.map((step, index) => (
@@ -31,23 +65,6 @@ export function ServicesSection() {
             </Reveal>
           ))}
         </ol>
-
-        <Reveal className="card-surface mt-14 p-6 sm:p-8">
-          <h3 className="font-mono text-xs uppercase tracking-[0.2em] text-cinematic-subtle">
-            Service areas
-          </h3>
-          <ul className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-            {serviceAreas.map((area) => (
-              <li key={area} className="flex items-center gap-3 text-sm text-cinematic-text">
-                <span
-                  className="h-1 w-1 flex-shrink-0 rounded-full bg-cinematic-orange"
-                  aria-hidden="true"
-                />
-                {area}
-              </li>
-            ))}
-          </ul>
-        </Reveal>
       </div>
     </section>
   );
