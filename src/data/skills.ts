@@ -74,13 +74,17 @@ export const expertiseCategories: ExpertiseCategory[] = [
   },
 ];
 
-/** Tech stack mirrors the expertise groups and adds the workflow-automation tools. */
+/** Tech stack mirrors the expertise groups and adds automation + AI tooling. */
 export const techStackGroups: { title: string; items: string[] }[] = [
   ...expertiseCategories.map((category) => ({
     title: category.title,
     items: category.skills,
   })),
   { title: 'Automation', items: ['n8n', 'Make.com'] },
+  {
+    title: 'AI-assisted development',
+    items: ['Claude', 'Cursor', 'Codex', 'Vercel'],
+  },
 ];
 
 export interface AutomationLabItem {

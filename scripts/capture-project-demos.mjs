@@ -303,6 +303,7 @@ async function main() {
   await browser.close();
 
   console.log(`\nDone: ${downloaded} written, ${unchanged} unchanged, ${failed} failed`);
+  console.log('Next: npm run optimize:demos  (trim blank lead-in + encode demo.mp4)');
   if (failed > 0) process.exitCode = 1;
 }
 

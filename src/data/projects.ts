@@ -45,7 +45,7 @@ const GITHUB = 'https://github.com/salmanjoyiaa';
 
 /** Assets recorded from the live site by scripts/capture-project-demos.mjs. */
 const capturedDemo = (slug: string, title: string, labels: [string, string, string]) => ({
-  video: `/project-demos/${slug}/demo.webm`,
+  video: `/project-demos/${slug}/demo.mp4`,
   poster: `/project-demos/${slug}/poster.png`,
   clips: labels.map((label, index) => ({
     label,

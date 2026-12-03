@@ -189,7 +189,17 @@ export function MediaLightbox({
               />
             ) : current.kind === 'video' ? (
               <div className="relative aspect-video w-full overflow-hidden rounded-xl border border-white/10 bg-cinematic-elevated">
+                {current.poster && (
+                  <Image
+                    src={current.poster}
+                    alt=""
+                    fill
+                    className="object-cover object-top"
+                    aria-hidden="true"
+                  />
+                )}
                 <video
+                  key={current.src}
                   src={current.src}
                   poster={current.poster}
                   controls
@@ -197,7 +207,8 @@ export function MediaLightbox({
                   loop
                   muted
                   playsInline
-                  className="h-full w-full object-cover object-top"
+                  preload="auto"
+                  className="relative z-[1] h-full w-full object-cover object-top bg-transparent"
                   aria-label={current.alt}
                 />
               </div>

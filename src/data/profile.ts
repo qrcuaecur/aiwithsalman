@@ -37,6 +37,7 @@ export const profile = {
     paragraphs: [
       'I am a full-stack AI engineer working across Python backends, generative AI, and modern web front ends. Most of my work sits where those meet: retrieval-augmented assistants, agent workflows, FastAPI services, and the Next.js interfaces people use to operate them.',
       'On the automation side I design workflows with n8n and Make.com and connect them to APIs, databases, and language models, so repetitive operational work runs without manual hand-offs.',
+      'I am comfortable working day to day with Claude, Cursor, Codex, Vercel, and similar AI-assisted development tools — using them to move faster on implementation while keeping architecture, reviews, and production decisions intentional.',
       'I prefer systems that can be checked: typed and validated APIs, automated tests, deterministic graders for agent output, and a human review step wherever an AI draft could reach a customer.',
     ],
     highlights: [
@@ -49,6 +50,11 @@ export const profile = {
         title: 'Backend and web',
         description:
           'FastAPI services with Pydantic models, Postgres and Supabase data layers, and React and Next.js dashboards built in TypeScript.',
+      },
+      {
+        title: 'AI-assisted development',
+        description:
+          'Comfortable with Claude, Cursor, Codex, Vercel, and related tools as part of a modern engineering workflow — not as a substitute for clear design and testing.',
       },
     ],
   },

@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from 'react';
 import Image from 'next/image';
-import { Maximize2, Pause, Play } from 'lucide-react';
+import { Loader2, Maximize2, Pause, Play } from 'lucide-react';
 import type { Project } from '@/data/projects';
 import { usePrefersReducedMotion } from '@/hooks/usePrefersReducedMotion';
 import { cn } from '@/lib/utils';
@@ -39,9 +39,12 @@ export function ProjectDemoViewport({
 }: ProjectDemoViewportProps) {
   const prefersReducedMotion = usePrefersReducedMotion();
   const videoRef = useRef<HTMLVideoElement>(null);
+  const rootRef = useRef<HTMLDivElement>(null);
   const [playing, setPlaying] = useState(false);
-  const [videoReady, setVideoReady] = useState(false);
+  const [painted, setPainted] = useState(false);
+  const [buffering, setBuffering] = useState(false);
   const [canHover, setCanHover] = useState(false);
+  const [shouldLoad, setShouldLoad] = useState(priority);
 
   const { preview, outline, title } = project;
   const hasVideo = Boolean(preview?.video);
@@ -50,29 +53,80 @@ export function ProjectDemoViewport({
     setCanHover(window.matchMedia('(hover: hover)').matches);
   }, []);
 
+  // Warm the video once the card is near the viewport so hover is not a cold start.
+  useEffect(() => {
+    if (!hasVideo || prefersReducedMotion || shouldLoad) return;
+    const node = rootRef.current;
+    if (!node) return;
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setShouldLoad(true);
+          observer.disconnect();
+        }
+      },
+      { rootMargin: '200px 0px' },
+    );
+
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, [hasVideo, prefersReducedMotion, shouldLoad]);
+
   const startPlay = useCallback(async () => {
-    if (!videoRef.current || !hasVideo) return;
+    const video = videoRef.current;
+    if (!video || !hasVideo) return;
+
+    setShouldLoad(true);
+    setBuffering(true);
+
     try {
-      await videoRef.current.play();
+      if (video.readyState < 2) {
+        video.load();
+        await new Promise<void>((resolve, reject) => {
+          const onReady = () => {
+            cleanup();
+            resolve();
+          };
+          const onError = () => {
+            cleanup();
+            reject(new Error('Video failed to load'));
+          };
+          const cleanup = () => {
+            video.removeEventListener('loadeddata', onReady);
+            video.removeEventListener('error', onError);
+          };
+          video.addEventListener('loadeddata', onReady, { once: true });
+          video.addEventListener('error', onError, { once: true });
+        });
+      }
+
+      await video.play();
       setPlaying(true);
     } catch {
-      // Playback was blocked; the poster stays visible.
+      setPlaying(false);
+      setPainted(false);
+      setBuffering(false);
     }
   }, [hasVideo]);
 
   const stopPlay = useCallback(() => {
-    if (!videoRef.current) return;
-    videoRef.current.pause();
-    videoRef.current.currentTime = 0;
+    const video = videoRef.current;
+    if (!video) return;
+    video.pause();
+    // Keep the last painted frame under the poster fade — do not seek to 0
+    // (early frames of raw captures were often blank white).
     setPlaying(false);
+    setPainted(false);
+    setBuffering(false);
   }, []);
 
-  // Hover preview is a mouse convenience only; the Play button covers keyboard and touch.
   const hoverPlays = canHover && !prefersReducedMotion && hasVideo;
-  const showVideo = hasVideo && videoReady && playing;
+  // Never reveal the video layer until a real frame has painted.
+  const showVideo = hasVideo && playing && painted;
 
   return (
-    <div className={cn('browser-frame', className)}>
+    <div ref={rootRef} className={cn('browser-frame', className)}>
       <div className="browser-frame-bar">
         <div className="browser-frame-dots" aria-hidden="true">
           <span />
@@ -95,22 +149,27 @@ export function ProjectDemoViewport({
             priority={priority}
             sizes="(max-width: 768px) 100vw, (max-width: 1280px) 50vw, 600px"
             className={cn(
-              'object-cover object-top transition-opacity duration-500',
+              'object-cover object-top transition-opacity duration-300',
               showVideo ? 'opacity-0' : 'opacity-100',
             )}
           />
 
-          {hasVideo && (
+          {hasVideo && shouldLoad && !prefersReducedMotion && (
             <video
               ref={videoRef}
               src={preview.video}
+              poster={preview.poster}
               muted
               loop
               playsInline
-              preload="none"
-              onLoadedData={() => setVideoReady(true)}
+              preload={priority ? 'auto' : 'metadata'}
+              onPlaying={() => {
+                setPainted(true);
+                setBuffering(false);
+              }}
+              onWaiting={() => setBuffering(true)}
               className={cn(
-                'absolute inset-0 h-full w-full object-cover object-top transition-opacity duration-500',
+                'absolute inset-0 h-full w-full object-cover object-top transition-opacity duration-300',
                 showVideo ? 'opacity-100' : 'opacity-0',
               )}
               aria-hidden="true"
@@ -118,10 +177,20 @@ export function ProjectDemoViewport({
             />
           )}
 
+          {buffering && !showVideo && (
+            <div className="pointer-events-none absolute inset-0 flex items-center justify-center bg-cinematic-bg/20">
+              <Loader2
+                size={22}
+                className="animate-spin text-white"
+                aria-hidden="true"
+              />
+              <span className="sr-only">Loading preview</span>
+            </div>
+          )}
+
           <div
             className={cn(
               'absolute inset-x-3 bottom-3 flex items-center justify-between gap-2 transition-opacity duration-300',
-              // Always visible on touch screens; revealed on hover or keyboard focus elsewhere.
               'opacity-100 [@media(hover:hover)]:opacity-0 [@media(hover:hover)]:group-hover/viewport:opacity-100 [@media(hover:hover)]:group-focus-within/viewport:opacity-100',
             )}
           >
